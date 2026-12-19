@@ -274,6 +274,13 @@
       ]
     }
   ],
+  "うい・おん・すてーじ -雨上がりの文化祭-": [
+    {
+      "type": "special",
+      "character": "ui",
+      "date": "2022-05-28"
+    }
+  ],
   "Mori Calliope Major Debut Concert “New Underworld Order”": [
     {
       "type": "special",
@@ -534,6 +541,13 @@
         "2024-08-24",
         "2024-08-25"
       ]
+    }
+  ],
+  "SHIGURE UI 5th Anniversary Live “masterpiece”": [
+    {
+      "type": "special",
+      "character": "ui",
+      "date": "2024-10-02"
     }
   ],
   "Sakura Miko 1st Live “flower fantasista!”": [
@@ -873,6 +887,13 @@
         "iroha"
       ],
       "date": "2026-04-29"
+    }
+  ],
+  "SHIGURE UI Birthday Live “Wishing Umbrella”": [
+    {
+      "type": "special",
+      "character": "ui",
+      "date": "2026-05-30"
     }
   ],
   "hololive English 4th Concert -Serendipity-": [
