@@ -131,6 +131,7 @@
   --shadow-offset-main: 6px 6px 0 var(--color-main);
   --ease-pop: cubic-bezier(.34, 1.56, .64, 1);
   --ease-out: cubic-bezier(.22, 1, .36, 1);
+  timeline-scope: --today-stage-tl;
 }
 
 /* Chrome 111+ Native View Transitions */
@@ -502,6 +503,8 @@ input {
    App Layout
    ==================================================== */
 #app-layout {
+  position: relative;
+  z-index: 1;
   display: flex;
   min-height: 100dvh;
 }
@@ -850,6 +853,7 @@ input {
   gap: .6rem;
   margin-bottom: 1.75rem;
   flex-wrap: wrap;
+  flex-wrap: balance;
 }
 
 .upcoming-events-container {
@@ -867,6 +871,7 @@ input {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   min-height: var(--today-min-h);
+  view-timeline: --today-stage-tl block;
 }
 
 .today-skeleton {
@@ -1018,6 +1023,7 @@ input {
   .stage-members {
     display: flex;
     flex-wrap: wrap;
+    flex-wrap: balance;
     gap: .4rem;
   }
 
@@ -1062,6 +1068,7 @@ input {
   .stage-meta {
     display: flex;
     flex-wrap: wrap;
+    flex-wrap: balance;
     align-items: center;
     gap: .75rem;
 
@@ -1886,6 +1893,7 @@ input {
   justify-content: space-between;
   gap: 1rem 1.5rem;
   flex-wrap: wrap;
+  flex-wrap: balance;
 }
 
 .calendar-nav-controls {
@@ -1893,6 +1901,7 @@ input {
   align-items: center;
   gap: .75rem;
   flex-wrap: wrap;
+  flex-wrap: balance;
 
   .nav-arrow-btn {
     width: 42px;
@@ -1941,11 +1950,13 @@ input {
   align-items: center;
   gap: .75rem 1rem;
   flex-wrap: wrap;
+  flex-wrap: balance;
 
   .filter-pills {
     display: flex;
     gap: .5rem;
     flex-wrap: wrap;
+    flex-wrap: balance;
 
     .filter-pill {
       user-select: none;
@@ -2386,6 +2397,7 @@ input {
       .item-members-list {
         display: flex;
         flex-wrap: wrap;
+        flex-wrap: balance;
         gap: .3rem;
         margin-top: .25rem;
 
@@ -2631,6 +2643,7 @@ input {
     gap: 1rem;
     margin-bottom: 2rem;
     flex-wrap: wrap;
+    flex-wrap: balance;
 
     .member-back-btn,
     .member-view-calendar-btn {
@@ -3051,6 +3064,8 @@ input {
   .members-search-bar,
   .section-header-actions,
   .sidebar-theme-box,
+  .live-arena-bg,
+  .live-penlight-crowd,
   .section-block:has(.upcoming-events-container),
   #today-summary-label,
   #members-list-subview .section-sub {
@@ -3309,6 +3324,7 @@ input {
     align-items: center;
     gap: .6rem;
     flex-wrap: wrap;
+    flex-wrap: balance;
   }
 }
 
@@ -3317,6 +3333,7 @@ input {
   align-items: center;
   gap: .65rem;
   flex-wrap: wrap;
+  flex-wrap: balance;
 }
 
 .sidebar-theme-box {
@@ -3571,78 +3588,275 @@ html[data-oshi] {
 }
 
 /* ====================================================
-   Penlight Live Dark Mode (應援燈模式: html[data-theme="penlight"])
+   Whole-Page Live Arena Lasers & Crowd Penlights (Chrome 158+)
+   - 雷射光：使用 CSS Values 5 原生 random() 產生每道光束的隨機發射點、掃射角度、粗細與速度
+   - 螢光棒：使用 CSS Scroll-Driven Animations (view-timeline + timeline-scope)，隨今日卡片離開可視區自動收起消失
+   ==================================================== */
+@property --laser-a1 {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: -70deg;
+}
+
+@property --laser-a2 {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: -20deg;
+}
+
+.live-arena-bg,
+.live-penlight-crowd {
+  --live-c1: var(--oshi-raw, var(--color-main));
+  --live-c2: var(--oshi-raw, var(--color-sub));
+  display: none;
+  position: fixed;
+  pointer-events: none;
+}
+
+.live-arena-bg {
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  contain: strict;
+
+  /* 演唱會雷射光束：以 CSS random() (Chrome 156–158+) 隨機決定射出座標、掃射起訖角度、粗細與節奏 */
+  .live-laser {
+    --laser-a1: -72deg;
+    --laser-a2: -22deg;
+    position: absolute;
+    left: 50%;
+    top: 96%;
+    width: 145vmax;
+    height: 6px;
+    height: random(4px, 8px, 1px);
+    translate: 0 -50%;
+    transform-origin: 0% 50%;
+    will-change: transform, opacity;
+    background-image: linear-gradient(
+      to bottom,
+      transparent 0%,
+      color-mix(in srgb, var(--c, var(--live-c1)) 38%, transparent) 24%,
+      var(--c, var(--live-c1)) 44%,
+      color-mix(in srgb, var(--c, var(--live-c1)) 32%, #FFFFFF) 50%,
+      var(--c, var(--live-c1)) 56%,
+      color-mix(in srgb, var(--c, var(--live-c1)) 38%, transparent) 76%,
+      transparent 100%
+    );
+    animation-name: liveLaserSweep;
+    animation-duration: 1.9s;
+    animation-duration: random(1.25s, 2.75s);
+    animation-timing-function: cubic-bezier(.45, .05, .55, .95);
+    animation-delay: -.6s;
+    animation-delay: random(-2.6s, 0s);
+    animation-iteration-count: infinite;
+    animation-direction: alternate;
+    animation-play-state: paused;
+
+    /* 奇數道：舞台底部與下緣隨機位置往上方／斜對角全畫面亂射 */
+    &:nth-child(odd) {
+      left: 24%;
+      left: random(2%, 98%);
+      top: 98%;
+      top: random(84%, 102%);
+      --laser-a1: -115deg;
+      --laser-a1: random(-158deg, -22deg);
+      --laser-a2: -42deg;
+      --laser-a2: random(-158deg, -22deg);
+    }
+
+    /* 左翼射向畫面中央與右側 */
+    &:nth-child(4n + 2) {
+      left: 0%;
+      left: random(-2%, 6%);
+      top: 36%;
+      top: random(8%, 68%);
+      --laser-a1: -32deg;
+      --laser-a1: random(-40deg, 38deg);
+      --laser-a2: 26deg;
+      --laser-a2: random(-40deg, 38deg);
+    }
+
+    /* 右翼射向畫面中央與左側 */
+    &:nth-child(4n + 4) {
+      left: 100%;
+      left: random(94%, 102%);
+      top: 42%;
+      top: random(8%, 68%);
+      --laser-a1: 212deg;
+      --laser-a1: random(142deg, 220deg);
+      --laser-a2: 154deg;
+      --laser-a2: random(142deg, 220deg);
+    }
+  }
+
+  .live-floor-wash {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 36dvh;
+    background-image:
+      radial-gradient(ellipse 50% 80% at 24% 100%, color-mix(in srgb, var(--live-c1) 24%, transparent), transparent 76%),
+      radial-gradient(ellipse 50% 80% at 76% 100%, color-mix(in srgb, var(--live-c2) 24%, transparent), transparent 76%);
+  }
+}
+
+.live-penlight-crowd {
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 116px;
+  z-index: 45;
+  overflow: hidden;
+  contain: layout paint;
+  will-change: translate, opacity;
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: auto 0 0 0;
+    height: 68px;
+    background-image: linear-gradient(to top, rgb(8 10 22 / .64), transparent);
+  }
+
+  .live-stick {
+    position: absolute;
+    left: var(--x, 50%);
+    left: calc(3% + (sibling-index() - 1) / max(1, sibling-count() - 1) * 94% + random(-1.6%, 1.6%));
+    bottom: -10px;
+    bottom: random(-16px, -4px, 1px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    scale: .96;
+    scale: random(.84, 1.12);
+    transform-origin: 50% 110%;
+    will-change: transform;
+    animation-name: penlightCrowdWave;
+    animation-duration: 1.8s;
+    animation-duration: random(1.55s, 2.1s);
+    animation-timing-function: ease-in-out;
+    animation-delay: -.4s;
+    animation-delay: random(-1.8s, 0s);
+    animation-iteration-count: infinite;
+    animation-direction: alternate;
+    animation-play-state: paused;
+
+    /* 零 box-shadow 模糊負擔的成員代表色外光暈 */
+    &::before {
+      content: "";
+      position: absolute;
+      top: -12px;
+      width: 34px;
+      height: 76px;
+      border-radius: 50%;
+      background-image: radial-gradient(ellipse at 50% 50%, color-mix(in srgb, var(--c, var(--live-c1)) 58%, transparent), transparent 72%);
+      z-index: -1;
+    }
+
+    /* 高彩度成員代表色螢光棒本體（僅中央細微高光，不沖淡成白色） */
+    i {
+      display: block;
+      width: 9px;
+      height: 52px;
+      border-radius: 999px;
+      border: 1px solid color-mix(in srgb, var(--c, var(--live-c1)) 65%, #FFFFFF);
+      background-image: linear-gradient(
+        90deg,
+        color-mix(in srgb, var(--c, var(--live-c1)) 86%, #090C1A) 0%,
+        var(--c, var(--live-c1)) 28%,
+        color-mix(in srgb, var(--c, var(--live-c1)) 52%, #FFFFFF) 50%,
+        var(--c, var(--live-c1)) 72%,
+        color-mix(in srgb, var(--c, var(--live-c1)) 86%, #090C1A) 100%
+      );
+    }
+
+    &::after {
+      content: "";
+      display: block;
+      width: 6px;
+      height: 18px;
+      margin-top: -1px;
+      border-radius: 2px 2px 4px 4px;
+      background-color: #0B0E1D;
+      border: 1px solid rgb(255 255 255 / .16);
+    }
+  }
+}
+
+/* ====================================================
+   Penlight Live Dark Mode (應援燈全頁模式: html[data-theme="penlight"])
    ==================================================== */
 html[data-theme="penlight"] {
   color-scheme: dark;
-  --color-paper: #0D1020;
-  --color-paper-soft: #151A30;
-  --surface-card: #1A203A;
-  --surface-mix: #1A203A;
+  --color-paper: #0B0E1D;
+  --color-paper-soft: #141930;
+  --surface-card: #1A203B;
+  --surface-mix: #1A203B;
   --color-black: #F4F7FF;
   --color-text: #D7DEF5;
   --color-gray: #929CC2;
   --color-line: #2B3458;
-  --color-main-light: color-mix(in srgb, var(--color-main) 22%, #1A203A);
-  --color-sub-light: color-mix(in srgb, var(--color-sub) 22%, #1A203A);
-  --shadow-soft: 0 14px 32px rgb(0 0 0 / .42);
+  --color-main-light: color-mix(in srgb, var(--color-main) 22%, #1A203B);
+  --color-sub-light: color-mix(in srgb, var(--color-sub) 22%, #1A203B);
+  --shadow-soft: 0 12px 26px rgb(0 0 0 / .38);
 
   --oshi-accent: color-mix(in oklab, var(--oshi-raw) 80%, #4A5588);
   --oshi-ink: color-mix(in oklab, var(--oshi-raw) 78%, #FFFFFF);
-  --oshi-soft: color-mix(in srgb, var(--oshi-raw) 20%, #1A203A);
+  --oshi-soft: color-mix(in srgb, var(--oshi-raw) 20%, #1A203B);
 
   body {
-    background-image:
-      radial-gradient(ellipse 85% 420px at 50% 0%, color-mix(in srgb, var(--oshi-raw, var(--color-sub)) 22%, transparent), transparent 75%),
-      radial-gradient(ellipse 60% 340px at 85% 15%, color-mix(in srgb, var(--color-main) 14%, transparent), transparent 70%),
-      radial-gradient(rgb(255 255 255 / .055) 1px, transparent 1px);
-    background-size: 100% 420px, 100% 420px, 8px 8px;
-    background-repeat: no-repeat, no-repeat, repeat;
+    background-color: var(--color-paper);
+    background-image: radial-gradient(rgb(255 255 255 / .05) 1px, transparent 1px);
+    background-size: 8px 8px;
+    background-repeat: repeat;
   }
 
+  /* 雷射與螢光棒雙重保護：僅在首頁有今日舞台卡片 (.today-featured) 時才顯示；螢光棒隨卡片滑出可視區自動下沉消失 */
+  &:has(#view-home.active .today-featured) {
+    .live-arena-bg {
+      display: block;
+    }
+
+    .live-penlight-crowd {
+      display: block;
+      animation: penlightExitOnScroll linear both;
+      animation-timeline: --today-stage-tl;
+      animation-range: exit 0% exit 100%;
+    }
+
+    .live-arena-bg .live-laser,
+    .live-penlight-crowd .live-stick {
+      animation-play-state: running;
+    }
+  }
+
+  /* 移除耗效能的 backdrop-filter: blur()，保持捲動與雷射動畫 60/120fps 順暢 */
   .hero-banner {
-    border-color: color-mix(in srgb, var(--color-main) 80%, #fff);
-    box-shadow: 0 0 28px color-mix(in srgb, var(--color-main) 24%, transparent);
+    background-color: var(--surface-card);
+    border-color: color-mix(in srgb, var(--color-main) 78%, #fff);
+    box-shadow: 0 10px 26px rgb(0 0 0 / .32);
 
     &::before {
-      opacity: .22;
+      opacity: .2;
     }
   }
 
-  /* Today Stage: Concert Penlight Glow */
   .today-stage {
     --stage-ink: color-mix(in oklab, var(--stage-color) 76%, #FFFFFF);
-    border-color: color-mix(in srgb, var(--stage-color) 82%, #FFFFFF);
-    background-color: color-mix(in srgb, var(--stage-color) 16%, #141932);
-    box-shadow:
-      0 0 34px color-mix(in srgb, var(--stage-color) 36%, transparent),
-      0 0 2px 1px color-mix(in srgb, var(--stage-color) 55%, transparent) inset;
+    border-color: color-mix(in srgb, var(--stage-color) 72%, #2B3458);
+    background-color: var(--surface-card);
+    box-shadow: 8px 8px 0 color-mix(in srgb, var(--stage-color) 42%, #11152A);
 
-    /* 應援燈雙光束（所有類型的今日舞台在ペンライト模式下都有柔和螢光棒光束） */
-    &::after {
-      content: "";
-      position: absolute;
-      inset: auto -10% -25% -10%;
-      height: 65%;
-      z-index: 0;
-      pointer-events: none;
-      background-image:
-        radial-gradient(ellipse 35% 80% at 22% 100%, color-mix(in srgb, var(--stage-color) 36%, transparent), transparent 75%),
-        radial-gradient(ellipse 35% 80% at 78% 100%, color-mix(in srgb, var(--color-sub) 26%, transparent), transparent 75%);
-      animation: penlightWave 3.6s ease-in-out infinite alternate;
-    }
-
-    .stage-spot {
-      background-image: linear-gradient(to bottom, color-mix(in srgb, var(--stage-color) 45%, rgb(255 255 255 / .45)), transparent 90%);
-    }
-
-    .stage-ring {
-      filter: drop-shadow(0 0 10px var(--stage-color));
+    /* 舞台卡內的旋轉大底圖與聚光燈在全頁雷射模式下停用，省下大量 GPU 填充率 */
+    .stage-spot,
+    .stage-rays {
+      display: none;
     }
 
     .stage-avatar-wrap .stage-avatar {
-      border-color: color-mix(in srgb, var(--stage-color) 70%, #FFFFFF);
-      box-shadow: 0 0 28px color-mix(in srgb, var(--stage-color) 55%, transparent);
+      border-color: color-mix(in srgb, var(--stage-color) 65%, #FFFFFF);
+      box-shadow: 0 8px 22px rgb(0 0 0 / .38);
     }
   }
 
@@ -3652,17 +3866,13 @@ html[data-theme="penlight"] {
     border-color: color-mix(in srgb, var(--photo-color, var(--color-main)) 62%, #2B3458);
 
     &:hover {
-      box-shadow:
-        0 0 22px color-mix(in srgb, var(--photo-color, var(--color-main)) 38%, transparent),
-        6px 8px 0 color-mix(in srgb, var(--photo-color, var(--color-main)) 55%, #151A30);
+      box-shadow: 6px 8px 0 color-mix(in srgb, var(--photo-color, var(--color-main)) 55%, #141930);
     }
   }
 
   .member-spotlight-card {
     --member-ink: color-mix(in oklab, var(--member-color, var(--color-main)) 78%, #FFFFFF);
-    box-shadow:
-      0 0 32px color-mix(in srgb, var(--member-color, var(--color-main)) 32%, transparent),
-      8px 8px 0 color-mix(in srgb, var(--member-color, var(--color-main)) 48%, #151A30);
+    box-shadow: 8px 8px 0 color-mix(in srgb, var(--member-color, var(--color-main)) 48%, #141930);
   }
 
   .koyomi-toast {
@@ -3672,72 +3882,175 @@ html[data-theme="penlight"] {
   }
 }
 
-/* Fun-days 全螢幕特效（七夕、いい推しの日）演出中：暫停應援燈背景動態光效避免搶戲 */
+/* Fun-days 全螢幕特效（七夕、いい推しの日）演出中：先收起全頁應援燈舞台避免互搶 */
 html[data-theme="penlight"]:is([data-fun-day="tanabata"], [data-fun-day="oshi"]) {
-  .today-stage::after,
-  .today-stage .stage-spot,
-  .today-stage .stage-rays {
-    animation-play-state: paused;
-    opacity: .2;
+  .live-arena-bg,
+  .live-penlight-crowd {
+    display: none;
   }
 }
 
-@keyframes penlightWave {
-  from {
-    opacity: .65;
-    transform: translateY(6px) scaleX(.97);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(-4px) scaleX(1.03);
-  }
-}
-
-/* ====================================================
-   View Transitions API
-   ==================================================== */
-html.is-vt-running {
-  .page-view.active,
-  .member-profile-subview,
-  .member-profile-subview .member-spotlight-card .member-hero-header .member-hero-photo {
+@media (prefers-reduced-motion: reduce) {
+  .live-arena-bg .live-laser,
+  .live-penlight-crowd .live-stick {
     animation: none !important;
   }
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .sidebar {
-    view-transition-name: site-sidebar;
-  }
-
-  .menu-toggle {
-    view-transition-name: site-menu-toggle;
-  }
-
-  ::view-transition-old(root) {
-    animation: vtFadeOut .18s var(--ease-out) both;
-  }
-
-  ::view-transition-new(root) {
-    animation: vtFadeIn .26s var(--ease-out) both;
-  }
-
-  ::view-transition-group(oshi-hero-avatar) {
-    animation-duration: .34s;
-    animation-timing-function: cubic-bezier(.22, 1, .36, 1);
-  }
+@keyframes liveLaserSweep {
+  0%   { transform: rotate(var(--laser-a1)); opacity: .88; }
+  35%  { opacity: .35; }
+  65%  { opacity: .95; }
+  100% { transform: rotate(var(--laser-a2)); opacity: .72; }
 }
 
-@keyframes vtFadeOut {
-  to {
-    opacity: 0;
-    transform: translateY(-6px);
-  }
+@keyframes penlightCrowdWave {
+  from { transform: rotate(-16deg) translate3d(0, 3px, 0); }
+  to   { transform: rotate(16deg) translate3d(0, -4px, 0); }
 }
 
-@keyframes vtFadeIn {
+/* CSS Scroll-Driven Animation：隨 .today-events-container 滑出可視區 (exit 0% -> exit 100%) 下沉消失 */
+@keyframes penlightExitOnScroll {
   from {
+    translate: 0 0;
+    opacity: 1;
+  }
+  70% {
+    opacity: .6;
+  }
+  to {
+    translate: 0 125%;
     opacity: 0;
-    transform: translateY(10px);
+  }
+}
+
+/* ====================================================
+   View Transitions API (純 CSS 幾何動畫):
+   - 主頁切換：COVER Corp 商標圓角三角形 border-shape / shape() 遮罩進場
+   - 進各成員頁 (html[data-vt="member"])：維持頭像平滑飛移放大 (oshi-hero-avatar)
+   ==================================================== */
+@supports (view-transition-name: none) {
+  @media (prefers-reduced-motion: no-preference) {
+    /* 靜態停用舊式 CSS 進場動畫，徹底杜絕 View Transition 結束瞬間重播閃爍 */
+    .page-view.active,
+    .member-profile-subview,
+    .member-profile-subview .member-spotlight-card .member-hero-header .member-hero-photo {
+      animation: none;
+    }
+
+    ::view-transition-group(root) {
+      animation: none;
+    }
+
+    ::view-transition-image-pair(root) {
+      isolation: auto;
+    }
+
+    ::view-transition-old(root),
+    ::view-transition-new(root) {
+      animation: none;
+      mix-blend-mode: normal;
+      display: block;
+    }
+
+    ::view-transition-old(root) {
+      z-index: 1;
+    }
+
+    ::view-transition-new(root) {
+      z-index: 2;
+    }
+
+    /* 1) 主頁切換：純 CSS COVER 商標形狀 mask 展開進場 */
+    html:not([data-vt="member"])::view-transition-new(root) {
+      overflow: clip;
+      animation: coverLogoMaskIn .52s cubic-bezier(.42, 0, .2, 1) both;
+    }
+
+    @supports (border-shape: shape(from 0% 0%, close)) {
+      html:not([data-vt="member"])::view-transition-new(root) {
+        outline: 6px solid var(--color-cyan);
+        box-shadow: inset 0 0 0 5px var(--color-cyan);
+      }
+    }
+
+    /* 2) 進出各成員個人頁：維持頭像飛移放大過場 (oshi-hero-avatar) */
+    html[data-vt="member"]::view-transition-new(root) {
+      animation: vtMemberFadeIn .22s ease-out both;
+    }
+
+    ::view-transition-group(oshi-hero-avatar) {
+      z-index: 3;
+      animation-duration: .34s;
+      animation-timing-function: cubic-bezier(.22, 1, .36, 1);
+    }
+  }
+}
+
+@keyframes vtMemberFadeIn {
+  from { clip-path: inset(0 0 0 0); opacity: .01; }
+  to   { clip-path: inset(0 0 0 0); opacity: 1; }
+}
+
+/* COVER 商標圓角播放三角形（純 CSS G1 切線連續 shape()，以 vmax 鎖定比例） */
+@keyframes coverLogoMaskIn {
+  from {
+    clip-path: polygon(
+      calc(50% - 0vmax) calc(50% - 0vmax),
+      calc(50% + 0vmax) calc(50% + 0vmax),
+      calc(50% - 0vmax) calc(50% + 0vmax)
+    );
+    clip-path: shape(
+      from calc(50% - 0vmax) calc(50% - 0vmax),
+      curve to calc(50% - 0vmax) calc(50% - 0vmax) with calc(50% - 0vmax) calc(50% - 0vmax),
+      line to calc(50% + 0vmax) calc(50% - 0vmax),
+      curve to calc(50% + 0vmax) calc(50% + 0vmax) with calc(50% + 0vmax) 50%,
+      line to calc(50% - 0vmax) calc(50% + 0vmax),
+      curve to calc(50% - 0vmax) calc(50% + 0vmax) with calc(50% - 0vmax) calc(50% + 0vmax),
+      close
+    );
+    border-shape: shape(
+      from calc(50% - 0vmax) calc(50% - 0vmax),
+      curve to calc(50% - 0vmax) calc(50% - 0vmax) with calc(50% - 0vmax) calc(50% - 0vmax),
+      line to calc(50% + 0vmax) calc(50% - 0vmax),
+      curve to calc(50% + 0vmax) calc(50% + 0vmax) with calc(50% + 0vmax) 50%,
+      line to calc(50% - 0vmax) calc(50% + 0vmax),
+      curve to calc(50% - 0vmax) calc(50% + 0vmax) with calc(50% - 0vmax) calc(50% + 0vmax),
+      close
+    );
+    outline-color: transparent;
+  }
+  10% {
+    outline-color: var(--color-cyan);
+  }
+  90% {
+    outline-color: var(--color-cyan);
+  }
+  to {
+    clip-path: polygon(
+      calc(50% - 98vmax) calc(50% - 113.75vmax),
+      calc(50% + 147vmax) 50%,
+      calc(50% - 98vmax) calc(50% + 113.75vmax)
+    );
+    clip-path: shape(
+      from calc(50% - 98vmax) calc(50% - 78.75vmax),
+      curve to calc(50% - 66.5vmax) calc(50% - 99.05vmax) with calc(50% - 98vmax) calc(50% - 113.75vmax),
+      line to calc(50% + 115.5vmax) calc(50% - 14.7vmax),
+      curve to calc(50% + 115.5vmax) calc(50% + 14.7vmax) with calc(50% + 147vmax) 50%,
+      line to calc(50% - 66.5vmax) calc(50% + 99.05vmax),
+      curve to calc(50% - 98vmax) calc(50% + 78.75vmax) with calc(50% - 98vmax) calc(50% + 113.75vmax),
+      close
+    );
+    border-shape: shape(
+      from calc(50% - 98vmax) calc(50% - 78.75vmax),
+      curve to calc(50% - 66.5vmax) calc(50% - 99.05vmax) with calc(50% - 98vmax) calc(50% - 113.75vmax),
+      line to calc(50% + 115.5vmax) calc(50% - 14.7vmax),
+      curve to calc(50% + 115.5vmax) calc(50% + 14.7vmax) with calc(50% + 147vmax) 50%,
+      line to calc(50% - 66.5vmax) calc(50% + 99.05vmax),
+      curve to calc(50% - 98vmax) calc(50% + 78.75vmax) with calc(50% - 98vmax) calc(50% + 113.75vmax),
+      close
+    );
+    outline-color: transparent;
   }
 }
 
@@ -3757,42 +4070,25 @@ html.is-vt-running {
   width: min(760px, calc(100vw - 24px));
   max-height: calc(100dvh - 24px);
   overflow: visible;
-  opacity: 0;
-  translate: 0 18px;
-  scale: .97;
-  transition:
-    opacity .24s ease,
-    translate .26s var(--ease-out),
-    scale .26s var(--ease-out),
-    overlay .26s allow-discrete,
-    display .26s allow-discrete;
 
-  &[open] {
-    opacity: 1;
-    translate: 0 0;
-    scale: 1;
+  &[open] .share-dialog-card {
+    animation: shareDialogPop .22s var(--ease-out) both;
   }
 
   &::backdrop {
     background-color: rgb(12 15 30 / .62);
     backdrop-filter: blur(5px);
-    opacity: 0;
-    transition: opacity .24s ease, overlay .24s allow-discrete, display .24s allow-discrete;
-  }
-
-  &[open]::backdrop {
-    opacity: 1;
   }
 }
 
-@starting-style {
-  .share-dialog[open] {
-    opacity: 0;
-    translate: 0 18px;
+@keyframes shareDialogPop {
+  from {
+    translate: 0 14px;
     scale: .97;
   }
-  .share-dialog[open]::backdrop {
-    opacity: 0;
+  to {
+    translate: 0 0;
+    scale: 1;
   }
 }
 
@@ -3853,6 +4149,7 @@ html.is-vt-running {
   justify-content: space-between;
   gap: .65rem;
   flex-wrap: wrap;
+  flex-wrap: balance;
 }
 
 .share-segmented {
@@ -3908,6 +4205,7 @@ html.is-vt-running {
   justify-content: flex-end;
   gap: .6rem;
   flex-wrap: wrap;
+  flex-wrap: balance;
 }
 
 .share-action-btn {

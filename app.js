@@ -30,8 +30,9 @@ const todayEventsContainer = document.getElementById("today-events-container");
 const upcomingEventsContainer = document.getElementById("upcoming-events-container");
 const upcomingFilterChips = document.querySelectorAll(".upcoming-filter-bar .filter-chip");
 const homePenlightBtn = document.getElementById("home-penlight-btn");
-const sidebarThemeBtn = document.getElementById("sidebar-theme-btn");
 const shareTodayBtn = document.getElementById("share-today-btn");
+let liveArenaBg = null;
+let livePenlightCrowd = null;
 
 // Members Elements
 const membersSearchInput = document.getElementById("members-search-input");
@@ -266,7 +267,9 @@ function renderPhotoCardHtml({ character, members, name, emoji, event, type, lab
   `;
 }
 
-// View Transitions API Helper (with graceful fallback & shared-element member avatar morph)
+// View Transitions API Helper:
+// - mode: "cover"  -> 主頁切換（純 CSS COVER 商標 border-shape / shape() 遮罩進場）
+// - mode: "member" -> 進出各成員個人頁（維持頭像平滑飛移放大 oshi-hero-avatar）
 let activeViewTransition = null;
 
 function findVisibleMemberAvatar(slug, view) {
@@ -286,30 +289,41 @@ function findVisibleMemberAvatar(slug, view) {
   return null;
 }
 
-function executeTransition(updateDomFn, { heroFromSlug = null, heroFromView = null, heroToSlug = null, heroToProfile = false } = {}) {
+function executeTransition(updateDomFn, { mode = "cover", heroFromSlug = null, heroFromView = null, heroToSlug = null, heroToProfile = false } = {}) {
   const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   if (typeof document.startViewTransition !== "function" || prefersReduced) {
     updateDomFn();
     return;
   }
 
-  // Clear any leftover inline view-transition-name before starting
+  if (activeViewTransition) {
+    try {
+      activeViewTransition.skipTransition();
+    } catch {}
+    activeViewTransition = null;
+  }
+
   document.querySelectorAll("[style*='view-transition-name']").forEach(el => {
     el.style.viewTransitionName = "";
   });
 
-  const sourceAvatar = heroFromSlug ? findVisibleMemberAvatar(heroFromSlug, heroFromView) : null;
+  if (mode === "member") {
+    document.documentElement.dataset.vt = "member";
+  } else {
+    delete document.documentElement.dataset.vt;
+  }
+
+  const sourceAvatar = mode === "member" && heroFromSlug ? findVisibleMemberAvatar(heroFromSlug, heroFromView) : null;
   if (sourceAvatar) {
     sourceAvatar.style.viewTransitionName = "oshi-hero-avatar";
   }
 
   let targetAvatar = null;
-  document.documentElement.classList.add("is-vt-running");
   try {
     const vt = document.startViewTransition(() => {
       if (sourceAvatar) sourceAvatar.style.viewTransitionName = "";
       updateDomFn();
-      if (heroToSlug) {
+      if (mode === "member" && heroToSlug) {
         targetAvatar = heroToProfile
           ? memberSpotlightCard?.querySelector(".member-hero-photo .member-avatar")
           : membersGrid?.querySelector(`.member-card[data-member="${heroToSlug}"] .member-avatar`);
@@ -320,23 +334,116 @@ function executeTransition(updateDomFn, { heroFromSlug = null, heroFromView = nu
     });
     activeViewTransition = vt;
     vt.finished.catch(() => {}).finally(() => {
-      document.documentElement.classList.remove("is-vt-running");
       if (sourceAvatar) sourceAvatar.style.viewTransitionName = "";
       if (targetAvatar) targetAvatar.style.viewTransitionName = "";
-      if (activeViewTransition === vt) activeViewTransition = null;
+      if (activeViewTransition === vt) {
+        delete document.documentElement.dataset.vt;
+        activeViewTransition = null;
+      }
     });
-  } catch (e) {
-    document.documentElement.classList.remove("is-vt-running");
+  } catch {
+    delete document.documentElement.dataset.vt;
     if (sourceAvatar) sourceAvatar.style.viewTransitionName = "";
     updateDomFn();
   }
 }
 
 // ----------------------------------------------------
-// Oshi Theme (推色主題) & Penlight Dark Mode (應援燈模式)
+// Oshi Theme (推色主題) & Whole-Page Live Penlight Mode (應援燈＋全頁雷射光)
 // ----------------------------------------------------
 const PENLIGHT_STORAGE_KEY = "holokoyomi_penlight";
 const FULLSCREEN_FUN_DAYS = new Set(["tanabata", "oshi"]);
+const LIVE_PENLIGHT_COUNT = 16;
+const LIVE_LASER_COUNT = 12;
+let livePenlightsBuilt = false;
+
+function ensureLivePenlightsBuilt() {
+  if (livePenlightsBuilt) return;
+  livePenlightsBuilt = true;
+
+  // 啟用應援燈時才由 JS 動態掛載純結構節點；隨機座標、掃射角度、節奏與捲動退場皆由 Chrome 158 CSS (random / view-timeline) 負責
+  liveArenaBg = document.createElement("div");
+  liveArenaBg.id = "live-arena-bg";
+  liveArenaBg.className = "live-arena-bg";
+  liveArenaBg.setAttribute("aria-hidden", "true");
+  liveArenaBg.innerHTML = `${'<span class="live-laser"></span>'.repeat(LIVE_LASER_COUNT)}<span class="live-floor-wash"></span>`;
+
+  livePenlightCrowd = document.createElement("div");
+  livePenlightCrowd.id = "live-penlight-crowd";
+  livePenlightCrowd.className = "live-penlight-crowd";
+  livePenlightCrowd.setAttribute("aria-hidden", "true");
+  livePenlightCrowd.innerHTML = Array.from(
+    { length: LIVE_PENLIGHT_COUNT },
+    (_, i) => `<span class="live-stick" style="--x:${(3 + (i / (LIVE_PENLIGHT_COUNT - 1)) * 94).toFixed(2)}%"><i></i></span>`
+  ).join("");
+
+  document.body.prepend(liveArenaBg, livePenlightCrowd);
+}
+
+// 取得目前應援燈與雷射應顯示的成員代表色清單（不混入無關預設青色，確保 100% 對應成員顏色）
+function getActiveLiveColorVars() {
+  // 1) 若正在瀏覽特定成員個人頁或月曆篩選該成員 -> 100% 該成員代表色
+  if (activeMemberFilter && fixedEvents[activeMemberFilter]) {
+    return [getMemberColorVar(activeMemberFilter)];
+  }
+
+  // 2) 首頁 Today Stage 有登場活動 -> 取目前顯示中（含 Swiper 當前頁）的登場成員代表色
+  const featured = getFeaturedEvents();
+  if (featured.length > 0) {
+    const stages = groupStageItems(featured);
+    const slideIdx = todaySwiper ? (todaySwiper.realIndex ?? todaySwiper.activeIndex ?? 0) : 0;
+    const activeStageItems = stages[slideIdx] || stages[0] || featured;
+    const slugs = [];
+    for (const ev of activeStageItems) {
+      const list = Array.isArray(ev.members) && ev.members.length > 0
+        ? ev.members
+        : (Array.isArray(ev.character) ? ev.character : [ev.character]);
+      for (const s of list) {
+        if (s && !slugs.includes(s)) slugs.push(s);
+      }
+    }
+    if (slugs.length > 0) {
+      return slugs.map(s => getMemberColorVar(s));
+    }
+  }
+
+  // 3) 若今天沒有舞台活動但使用者有按愛心（推し） -> 使用推し成員的代表色
+  const favSlugs = getFavorites().filter(s => fixedEvents[s]);
+  if (favSlugs.length > 0) {
+    return favSlugs.map(s => getMemberColorVar(s));
+  }
+
+  // 4) 最後才退回即將到來的第一位成員色或 hololive 主題色
+  const nextUpcoming = buildUpcomingList()[0];
+  if (nextUpcoming?.character) {
+    const nextList = Array.isArray(nextUpcoming.members) && nextUpcoming.members.length > 0
+      ? nextUpcoming.members
+      : [nextUpcoming.character];
+    return nextList.filter(Boolean).map(s => getMemberColorVar(s));
+  }
+
+  return ["var(--color-sub)", "var(--color-main)"];
+}
+
+function syncLiveArenaColors() {
+  ensureLivePenlightsBuilt();
+  const palette = getActiveLiveColorVars();
+  const c1 = palette[0] || "var(--color-main)";
+  const c2 = palette[1] || c1;
+
+  if (liveArenaBg) {
+    liveArenaBg.style.setProperty("--live-c1", c1);
+    liveArenaBg.style.setProperty("--live-c2", c2);
+    liveArenaBg.querySelectorAll(".live-laser").forEach((laser, idx) => {
+      laser.style.setProperty("--c", palette[idx % palette.length]);
+    });
+  }
+  if (livePenlightCrowd) {
+    livePenlightCrowd.querySelectorAll(".live-stick").forEach((stick, idx) => {
+      stick.style.setProperty("--c", palette[idx % palette.length]);
+    });
+  }
+}
 
 function getPenlightPreference() {
   try {
@@ -353,13 +460,17 @@ function isFullscreenFunDayRunning() {
 }
 
 function shouldEnablePenlight() {
+  // 應援燈模式僅限「首頁且有登場活動（.today-featured）」時才能啟用；像 2026-12-23 這類無活動日一律關閉
+  if (activeView !== "home") return false;
+  const featured = getFeaturedEvents();
+  if (featured.length === 0) return false;
+
   const pref = getPenlightPreference();
   if (pref === "on") return true;
   if (pref === "off") return false;
-  // Auto mode: 首頁且今天（diffDays === 0）有活動時自動點亮；若撞到全螢幕 fun-days 則先禮讓特效，等關閉後再點亮
+  // Auto mode: 今天（diffDays === 0）有活動時自動點亮；若撞到全螢幕 fun-days 則先禮讓特效，等關閉後再點亮
   if (isFullscreenFunDayRunning()) return false;
-  if (activeView !== "home") return false;
-  return getFeaturedEvents().some(ev => ev.diffDays === 0);
+  return featured.some(ev => ev.diffDays === 0);
 }
 
 function isPenlightActive() {
@@ -383,22 +494,17 @@ function syncPenlightTheme() {
   const enabled = shouldEnablePenlight();
   if (enabled) {
     document.documentElement.dataset.theme = "penlight";
+    syncLiveArenaColors();
   } else {
     delete document.documentElement.dataset.theme;
   }
 
-  const hasFeatured = getFeaturedEvents().length > 0;
+  const hasFeatured = activeView === "home" && getFeaturedEvents().length > 0;
   if (homePenlightBtn) {
-    homePenlightBtn.classList.toggle("u-hidden", !hasFeatured && !enabled);
+    homePenlightBtn.classList.toggle("u-hidden", !hasFeatured);
     homePenlightBtn.setAttribute("aria-pressed", String(enabled));
     const label = homePenlightBtn.querySelector(".penlight-btn-label");
     if (label) label.textContent = enabled ? "ペンライト ON" : "ペンライト";
-  }
-
-  if (sidebarThemeBtn) {
-    sidebarThemeBtn.setAttribute("aria-pressed", String(enabled));
-    const label = sidebarThemeBtn.querySelector(".penlight-btn-label");
-    if (label) label.textContent = enabled ? "ペンライト ON" : "ペンライトモード";
   }
 }
 
@@ -407,9 +513,7 @@ function togglePenlightMode() {
   try {
     localStorage.setItem(PENLIGHT_STORAGE_KEY, next ? "on" : "off");
   } catch {}
-  executeTransition(() => {
-    syncPenlightTheme();
-  });
+  syncPenlightTheme();
   showToast(next ? "✨ ペンライトモード ON" : "☀️ ライトモードに切り替えました");
 }
 
@@ -418,7 +522,7 @@ new MutationObserver(() => {
   if (getPenlightPreference() === null) {
     const next = shouldEnablePenlight();
     if (next !== isPenlightActive()) {
-      executeTransition(() => syncPenlightTheme());
+      syncPenlightTheme();
     }
   }
 }).observe(document.documentElement, { attributes: true, attributeFilter: ["data-fun-day"] });
@@ -668,7 +772,7 @@ function setupEventListeners() {
     todayBtn.onclick = () => {
       currentDate = getToday();
       selectedDate = getToday();
-      executeTransition(() => renderCalendarView());
+      renderCalendarView();
     };
   }
 
@@ -698,7 +802,7 @@ function setupEventListeners() {
       upcomingFilterChips.forEach(c => c.classList.remove("active"));
       chip.classList.add("active");
       upcomingFilter = chip.dataset.filter;
-      executeTransition(() => renderUpcomingSection());
+      renderUpcomingSection();
     });
   });
 
@@ -723,12 +827,9 @@ function setupEventListeners() {
     };
   }
 
-  // Penlight Dark Mode toggles
+  // Penlight Dark Mode toggle (Home featured stage)
   if (homePenlightBtn) {
     homePenlightBtn.addEventListener("click", togglePenlightMode);
-  }
-  if (sidebarThemeBtn) {
-    sidebarThemeBtn.addEventListener("click", togglePenlightMode);
   }
 
   // Share Card triggers
@@ -840,19 +941,20 @@ function applyRouteState(view, member, { scrollY = 0 } = {}) {
   const prevMember = activeMemberFilter;
   const nextMember = member && fixedEvents[member] ? member : null;
 
-  // Shared-element hero avatar transition:
-  // 1) Home / Members List -> Member Profile
-  // 2) Member Profile -> Members List
-  let heroOpts = {};
+  // 1) 進入各成員個人頁、或從成員個人頁返回メンバー一覧 -> 維持頭像飛移放大過場 (mode: "member")
+  // 2) 首頁 / 月曆 / メンバー一覧 主頁切換 -> 純 CSS COVER 商標 border-shape 遮罩進場 (mode: "cover")
+  let vtOpts = { mode: "cover" };
   if (view === "members" && nextMember && (prevView !== "members" || prevMember !== nextMember)) {
-    heroOpts = {
+    vtOpts = {
+      mode: "member",
       heroFromSlug: nextMember,
       heroFromView: prevView,
       heroToSlug: nextMember,
       heroToProfile: true
     };
   } else if (prevView === "members" && prevMember && view === "members" && !nextMember) {
-    heroOpts = {
+    vtOpts = {
+      mode: "member",
       heroFromSlug: prevMember,
       heroFromView: "members",
       heroToSlug: prevMember,
@@ -879,7 +981,7 @@ function applyRouteState(view, member, { scrollY = 0 } = {}) {
       renderHomeView();
     }
     syncViewDom(scrollY);
-  }, heroOpts);
+  }, vtOpts);
 }
 
 function navigateTo(view, member = null, { replace = false, jumpCalendarToMember = false } = {}) {
@@ -973,14 +1075,12 @@ function clearMemberFocus() {
 }
 
 function animateCalendarMonth(direction) {
-  executeTransition(() => {
-    renderCalendarView();
-    if (calendarGrid) {
-      calendarGrid.classList.remove("slide-from-left", "slide-from-right");
-      void calendarGrid.offsetWidth;
-      calendarGrid.classList.add(direction === "prev" ? "slide-from-left" : "slide-from-right");
-    }
-  });
+  renderCalendarView();
+  if (calendarGrid) {
+    calendarGrid.classList.remove("slide-from-left", "slide-from-right");
+    void calendarGrid.offsetWidth;
+    calendarGrid.classList.add(direction === "prev" ? "slide-from-left" : "slide-from-right");
+  }
 }
 
 function updateSidebarMemberStatus() {
@@ -1586,6 +1686,9 @@ function createTodaySwiper() {
       nextEl: ".today-swiper-next"
     },
     on: {
+      slideChange() {
+        if (isPenlightActive()) syncLiveArenaColors();
+      },
       slideChangeTransitionEnd(swiper) {
         const stage = swiper.slides[swiper.activeIndex]?.querySelector(".today-stage.is-birthday.is-day-0");
         fireStageConfetti(stage);
@@ -2315,6 +2418,7 @@ function burstMemberOshiMark(event, slug, emojiStr) {
   }
 
   // 推し的事件一定出現在 UPCOMING：等彈跳動畫播完再重新整理，避免按鈕被提早換掉
+  if (isPenlightActive()) syncLiveArenaColors();
   setTimeout(renderUpcomingSection, 300);
 }
 
