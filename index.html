@@ -82,6 +82,13 @@
         <!-- 顯示目前選擇的成員，若有選擇成員可一鍵清除 -->
       </div>
 
+      <div class="sidebar-theme-box">
+        <button type="button" id="sidebar-theme-btn" class="penlight-toggle-btn is-sidebar" aria-pressed="false">
+          <i class="icon" data-lucide="wand-sparkles"></i>
+          <span class="penlight-btn-label">ペンライトモード</span>
+        </button>
+      </div>
+
       <div class="sidebar-footer">
         <div class="sidebar-deco-dots">
           <span class="dot _pink"></span>
@@ -127,9 +134,20 @@
 
           <!-- 今日有什麼 (Today's Events) -->
           <div class="section-block">
-            <div class="section-header">
-              <h3 class="section-ttl"><span class="ttl-en">TODAY</span><span class="ttl-jp">きょうの予定</span></h3>
-              <span class="section-sub" id="today-summary-label">読み込み中…</span>
+            <div class="section-header has-actions">
+              <div class="section-header-main">
+                <h3 class="section-ttl"><span class="ttl-en">TODAY</span><span class="ttl-jp">きょうの予定</span></h3>
+                <span class="section-sub" id="today-summary-label">読み込み中…</span>
+              </div>
+              <div class="section-header-actions">
+                <button type="button" id="home-penlight-btn" class="penlight-toggle-btn u-hidden" aria-pressed="false" title="ライブ演出（ダークモード）を切り替え">
+                  <i class="icon" data-lucide="wand-sparkles"></i>
+                  <span class="penlight-btn-label">ペンライト</span>
+                </button>
+                <button type="button" id="share-today-btn" class="btn-share-pill" title="きょうの予定カードをシェア">
+                  <i class="icon" data-lucide="share-2"></i>きょうをシェア
+                </button>
+              </div>
             </div>
             <div id="today-events-container" class="today-events-container">
               <div class="today-skeleton" aria-hidden="true"></div>
@@ -1516,9 +1534,14 @@
               <button type="button" id="member-back-btn" class="member-back-btn">
                 ← メンバー一覧へもどる
               </button>
-              <button type="button" id="member-view-calendar-btn" class="member-view-calendar-btn">
-                <i class="icon" data-lucide="calendar-days"></i>このメンバーのカレンダーを見る
-              </button>
+              <div class="member-profile-nav-actions">
+                <button type="button" id="member-share-btn" class="btn-share-pill is-oshi">
+                  <i class="icon" data-lucide="share-2"></i>推しカードをシェア
+                </button>
+                <button type="button" id="member-view-calendar-btn" class="member-view-calendar-btn">
+                  <i class="icon" data-lucide="calendar-days"></i>このメンバーのカレンダーを見る
+                </button>
+              </div>
             </div>
 
             <!-- 個人主題 Hero 拍立得卡片 -->
@@ -1546,7 +1569,59 @@
     </div>
   </div>
 
+  <!-- 動態分享圖卡預覽視窗 (Canvas Share Card Dialog) -->
+  <dialog id="share-dialog" class="share-dialog" aria-labelledby="share-dialog-title">
+    <div class="share-dialog-card">
+      <div class="share-dialog-header">
+        <div>
+          <span class="detail-badge" id="share-dialog-kicker">SHARE CARD</span>
+          <h3 id="share-dialog-title" class="share-dialog-title">シェアカードを作成</h3>
+        </div>
+        <button type="button" id="share-dialog-close" class="dialog-close-btn" aria-label="閉じる">✕</button>
+      </div>
+
+      <div class="share-dialog-toolbar">
+        <div class="share-segmented" role="group" aria-label="カードテーマ">
+          <button type="button" class="share-seg-btn active" data-share-theme="light">
+            <i class="icon" data-lucide="sun"></i>手帳ライト
+          </button>
+          <button type="button" class="share-seg-btn" data-share-theme="penlight">
+            <i class="icon" data-lucide="wand-sparkles"></i>ペンライト
+          </button>
+        </div>
+
+        <div class="share-segmented u-hidden" id="share-ratio-group" role="group" aria-label="カードサイズ">
+          <button type="button" class="share-seg-btn active" data-share-ratio="landscape">横長 (X / PC)</button>
+          <button type="button" class="share-seg-btn" data-share-ratio="portrait">縦長 (ストーリー)</button>
+        </div>
+      </div>
+
+      <div class="share-preview-stage" id="share-preview-stage">
+        <canvas id="share-canvas" width="1200" height="630"></canvas>
+      </div>
+
+      <div class="share-dialog-actions">
+        <button type="button" id="share-download-btn" class="share-action-btn is-primary">
+          <i class="icon" data-lucide="download"></i>画像を保存
+        </button>
+        <button type="button" id="share-copy-btn" class="share-action-btn">
+          <i class="icon" data-lucide="copy"></i>画像をコピー
+        </button>
+        <button type="button" id="share-x-btn" class="share-action-btn is-x">
+          <svg class="x-logo-icon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+            <path fill="currentColor" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+          </svg>
+          <span>X でポスト</span>
+        </button>
+        <button type="button" id="share-native-btn" class="share-action-btn u-hidden">
+          <i class="icon" data-lucide="share-2"></i>アプリで共有
+        </button>
+      </div>
+    </div>
+  </dialog>
+
   <script src="app.min.js" defer></script>
+  <script src="share-card.min.js" defer></script>
   <script src="icons.min.js" defer></script>
 </body>
 

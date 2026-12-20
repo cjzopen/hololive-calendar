@@ -29,6 +29,9 @@ const todaySummaryLabel = document.getElementById("today-summary-label");
 const todayEventsContainer = document.getElementById("today-events-container");
 const upcomingEventsContainer = document.getElementById("upcoming-events-container");
 const upcomingFilterChips = document.querySelectorAll(".upcoming-filter-bar .filter-chip");
+const homePenlightBtn = document.getElementById("home-penlight-btn");
+const sidebarThemeBtn = document.getElementById("sidebar-theme-btn");
+const shareTodayBtn = document.getElementById("share-today-btn");
 
 // Members Elements
 const membersSearchInput = document.getElementById("members-search-input");
@@ -36,6 +39,7 @@ const membersGrid = document.getElementById("members-grid");
 const membersListSubview = document.getElementById("members-list-subview");
 const memberProfileSubview = document.getElementById("member-profile-subview");
 const memberBackBtn = document.getElementById("member-back-btn");
+const memberShareBtn = document.getElementById("member-share-btn");
 const memberViewCalendarBtn = document.getElementById("member-view-calendar-btn");
 const memberSpotlightCard = document.getElementById("member-spotlight-card");
 const memberTimelineCount = document.getElementById("member-timeline-count");
@@ -190,6 +194,29 @@ function getTypeLabel(type) {
   return "スペシャル";
 }
 
+// Event Share Registry (delegated click -> share-card.js)
+const shareEventRegistry = new Map();
+let shareEventSeq = 0;
+
+function registerShareEvent(payload) {
+  if (shareEventRegistry.size > 600) {
+    shareEventRegistry.clear();
+  }
+  const id = `ev_${++shareEventSeq}`;
+  shareEventRegistry.set(id, payload);
+  return id;
+}
+
+function renderEventShareBtnHtml(payload, extraClass = "") {
+  const id = registerShareEvent(payload);
+  return `
+    <button type="button" class="icon-share-btn ${extraClass}" data-share-event="${id}"
+            title="この予定をカードでシェア" aria-label="この予定をシェア">
+      ${iconHtml("share-2", "is-solo")}
+    </button>
+  `;
+}
+
 // Polaroid Photo Card (Today / Upcoming)
 function renderPhotoCardHtml({ character, members, name, emoji, event, type, label, dateObj, tagLabel, tagClass = "", isGroup = false }) {
   const slug = Array.isArray(character) ? character[0] : character;
@@ -199,6 +226,17 @@ function renderPhotoCardHtml({ character, members, name, emoji, event, type, lab
   // 多人活動：標題放活動名，下方列出成員
   const titleText = collageMembers ? event : (name || "hololive");
   const eventText = collageMembers ? collageMembers.map(c => fixedEvents[c]?.name || c).join("・") : event;
+  const dateStr = formatDateString(dateObj);
+  const shareBtnHtml = renderEventShareBtnHtml({
+    type,
+    label: label || getTypeLabel(type),
+    character: collageMembers || slug || "",
+    members: collageMembers || members || (slug ? [slug] : []),
+    name: name || "hololive",
+    emoji,
+    event,
+    dateStr
+  }, "is-mini");
   return `
     <article class="photo-card${isGroup ? " is-group" : ""}" data-member="${collageMembers ? "" : slug || ""}" style="--photo-color: ${charColor};"${isGroup ? "" : ` onclick="goToMemberOrCalendar('${slug || ""}')"`}>
       <span class="photo-card-kira _rt" aria-hidden="true">✦</span>
@@ -217,18 +255,173 @@ function renderPhotoCardHtml({ character, members, name, emoji, event, type, lab
         </div>
         <p class="photo-card-event">${eventText}</p>
         <div class="photo-card-bottom">
-          <time class="photo-card-date" datetime="${formatDateString(dateObj)}">${formatDisplayDate(dateObj)}${dateObj.getDay() === 1 ? `<img class="monday-face" src="images/deco/monday-face.webp" alt="月曜日" title="月曜日…" width="24" height="24" loading="lazy" />` : ""}</time>
-          ${isGroup ? "" : renderHeartButtonHtml(slug)}
+          <time class="photo-card-date" datetime="${dateStr}">${formatDisplayDate(dateObj)}${dateObj.getDay() === 1 ? `<img class="monday-face" src="images/deco/monday-face.webp" alt="月曜日" title="月曜日…" width="24" height="24" loading="lazy" />` : ""}</time>
+          <div class="card-actions-group">
+            ${shareBtnHtml}
+            ${isGroup ? "" : renderHeartButtonHtml(slug)}
+          </div>
         </div>
       </div>
     </article>
   `;
 }
 
-// View Transitions Helper (uses CSS hardware-accelerated transitions)
-function executeTransition(updateDomFn) {
-  updateDomFn();
+// View Transitions API Helper (with graceful fallback & shared-element member avatar morph)
+let activeViewTransition = null;
+
+function findVisibleMemberAvatar(slug, view) {
+  if (!slug) return null;
+  if (view === "members") {
+    if (!memberProfileSubview.classList.contains("u-hidden") && memberSpotlightCard?.dataset.member === slug) {
+      return memberSpotlightCard.querySelector(".member-hero-photo .member-avatar");
+    }
+    return membersGrid?.querySelector(`.member-card[data-member="${slug}"] .member-avatar`);
+  }
+  if (view === "home") {
+    return (
+      todayEventsContainer?.querySelector(`.today-stage[data-member="${slug}"] .stage-avatar`) ||
+      upcomingEventsContainer?.querySelector(`.photo-card[data-member="${slug}"] .member-avatar`)
+    );
+  }
+  return null;
 }
+
+function executeTransition(updateDomFn, { heroFromSlug = null, heroFromView = null, heroToSlug = null, heroToProfile = false } = {}) {
+  const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (typeof document.startViewTransition !== "function" || prefersReduced) {
+    updateDomFn();
+    return;
+  }
+
+  // Clear any leftover inline view-transition-name before starting
+  document.querySelectorAll("[style*='view-transition-name']").forEach(el => {
+    el.style.viewTransitionName = "";
+  });
+
+  const sourceAvatar = heroFromSlug ? findVisibleMemberAvatar(heroFromSlug, heroFromView) : null;
+  if (sourceAvatar) {
+    sourceAvatar.style.viewTransitionName = "oshi-hero-avatar";
+  }
+
+  let targetAvatar = null;
+  document.documentElement.classList.add("is-vt-running");
+  try {
+    const vt = document.startViewTransition(() => {
+      if (sourceAvatar) sourceAvatar.style.viewTransitionName = "";
+      updateDomFn();
+      if (heroToSlug) {
+        targetAvatar = heroToProfile
+          ? memberSpotlightCard?.querySelector(".member-hero-photo .member-avatar")
+          : membersGrid?.querySelector(`.member-card[data-member="${heroToSlug}"] .member-avatar`);
+        if (targetAvatar) {
+          targetAvatar.style.viewTransitionName = "oshi-hero-avatar";
+        }
+      }
+    });
+    activeViewTransition = vt;
+    vt.finished.catch(() => {}).finally(() => {
+      document.documentElement.classList.remove("is-vt-running");
+      if (sourceAvatar) sourceAvatar.style.viewTransitionName = "";
+      if (targetAvatar) targetAvatar.style.viewTransitionName = "";
+      if (activeViewTransition === vt) activeViewTransition = null;
+    });
+  } catch (e) {
+    document.documentElement.classList.remove("is-vt-running");
+    if (sourceAvatar) sourceAvatar.style.viewTransitionName = "";
+    updateDomFn();
+  }
+}
+
+// ----------------------------------------------------
+// Oshi Theme (推色主題) & Penlight Dark Mode (應援燈模式)
+// ----------------------------------------------------
+const PENLIGHT_STORAGE_KEY = "holokoyomi_penlight";
+const FULLSCREEN_FUN_DAYS = new Set(["tanabata", "oshi"]);
+
+function getPenlightPreference() {
+  try {
+    const val = localStorage.getItem(PENLIGHT_STORAGE_KEY);
+    return val === "on" || val === "off" ? val : null;
+  } catch {
+    return null;
+  }
+}
+
+function isFullscreenFunDayRunning() {
+  const activeFunDay = document.documentElement.dataset.funDay;
+  return Boolean(activeFunDay && FULLSCREEN_FUN_DAYS.has(activeFunDay));
+}
+
+function shouldEnablePenlight() {
+  const pref = getPenlightPreference();
+  if (pref === "on") return true;
+  if (pref === "off") return false;
+  // Auto mode: 首頁且今天（diffDays === 0）有活動時自動點亮；若撞到全螢幕 fun-days 則先禮讓特效，等關閉後再點亮
+  if (isFullscreenFunDayRunning()) return false;
+  if (activeView !== "home") return false;
+  return getFeaturedEvents().some(ev => ev.diffDays === 0);
+}
+
+function isPenlightActive() {
+  return document.documentElement.dataset.theme === "penlight";
+}
+
+function syncOshiTheme() {
+  const oshiSlug = (activeView === "members" || activeView === "calendar") && activeMemberFilter && fixedEvents[activeMemberFilter]
+    ? activeMemberFilter
+    : null;
+  if (oshiSlug) {
+    document.documentElement.dataset.oshi = oshiSlug;
+    document.documentElement.style.setProperty("--oshi-raw", `var(--${oshiSlug}-color)`);
+  } else {
+    delete document.documentElement.dataset.oshi;
+    document.documentElement.style.removeProperty("--oshi-raw");
+  }
+}
+
+function syncPenlightTheme() {
+  const enabled = shouldEnablePenlight();
+  if (enabled) {
+    document.documentElement.dataset.theme = "penlight";
+  } else {
+    delete document.documentElement.dataset.theme;
+  }
+
+  const hasFeatured = getFeaturedEvents().length > 0;
+  if (homePenlightBtn) {
+    homePenlightBtn.classList.toggle("u-hidden", !hasFeatured && !enabled);
+    homePenlightBtn.setAttribute("aria-pressed", String(enabled));
+    const label = homePenlightBtn.querySelector(".penlight-btn-label");
+    if (label) label.textContent = enabled ? "ペンライト ON" : "ペンライト";
+  }
+
+  if (sidebarThemeBtn) {
+    sidebarThemeBtn.setAttribute("aria-pressed", String(enabled));
+    const label = sidebarThemeBtn.querySelector(".penlight-btn-label");
+    if (label) label.textContent = enabled ? "ペンライト ON" : "ペンライトモード";
+  }
+}
+
+function togglePenlightMode() {
+  const next = !isPenlightActive();
+  try {
+    localStorage.setItem(PENLIGHT_STORAGE_KEY, next ? "on" : "off");
+  } catch {}
+  executeTransition(() => {
+    syncPenlightTheme();
+  });
+  showToast(next ? "✨ ペンライトモード ON" : "☀️ ライトモードに切り替えました");
+}
+
+// 監聽全螢幕 fun-days 結束（data-fun-day 移除）後，若符合自動應援燈條件就柔和點亮
+new MutationObserver(() => {
+  if (getPenlightPreference() === null) {
+    const next = shouldEnablePenlight();
+    if (next !== isPenlightActive()) {
+      executeTransition(() => syncPenlightTheme());
+    }
+  }
+}).observe(document.documentElement, { attributes: true, attributeFilter: ["data-fun-day"] });
 
 // Initialize & Fetch Data
 Promise.all([
@@ -529,6 +722,40 @@ function setupEventListeners() {
       }
     };
   }
+
+  // Penlight Dark Mode toggles
+  if (homePenlightBtn) {
+    homePenlightBtn.addEventListener("click", togglePenlightMode);
+  }
+  if (sidebarThemeBtn) {
+    sidebarThemeBtn.addEventListener("click", togglePenlightMode);
+  }
+
+  // Share Card triggers
+  if (shareTodayBtn) {
+    shareTodayBtn.addEventListener("click", () => {
+      window.openShareModal?.({ kind: "today" });
+    });
+  }
+  if (memberShareBtn) {
+    memberShareBtn.addEventListener("click", () => {
+      if (activeMemberFilter && fixedEvents[activeMemberFilter]) {
+        window.openShareModal?.({ kind: "member", slug: activeMemberFilter });
+      }
+    });
+  }
+
+  // Delegated click for individual event share buttons (capture phase so card navigation onclick won't fire)
+  document.addEventListener("click", event => {
+    const shareBtn = event.target.closest("[data-share-event]");
+    if (!shareBtn) return;
+    event.preventDefault();
+    event.stopPropagation();
+    const payload = shareEventRegistry.get(shareBtn.dataset.shareEvent);
+    if (payload) {
+      window.openShareModal?.({ kind: "event", event: payload });
+    }
+  }, true);
 }
 
 function closeMobileSidebar() {
@@ -538,22 +765,23 @@ function closeMobileSidebar() {
 
 // 網址 query 路由：
 // - 首頁：不帶 view / member（保持乾淨網址，並保留 ?test= 等其它參數）
-// - 月曆：?view=calendar（篩選成員時加 &member=slug）
+// - 月曆：?view=calendar（篩選成員時加 &member=slug；指定日期時加 &date=yyyy-mm-dd）
 // - 成員一覧：?view=members
 // - 成員個人頁：?view=members&member=slug（若網址只有 ?member=slug 也視為成員個人頁）
 function parseRouteFromUrl() {
   const params = new URLSearchParams(window.location.search);
   const rawView = params.get("view");
   const rawMember = params.get("member");
+  const targetDate = parseTestDate(params.get("date"));
   const member = getPrimaryMemberSlug(rawMember);
 
-  if (rawView === "calendar") {
-    return { view: "calendar", member };
+  if (rawView === "calendar" || (targetDate && rawView !== "members" && !member)) {
+    return { view: "calendar", member, targetDate };
   }
   if (rawView === "members" || member) {
-    return { view: "members", member };
+    return { view: "members", member, targetDate: null };
   }
-  return { view: "home", member: null };
+  return { view: "home", member: null, targetDate: null };
 }
 
 function buildRouteUrl(view, member) {
@@ -561,6 +789,7 @@ function buildRouteUrl(view, member) {
   url.hash = "";
   url.searchParams.delete("view");
   url.searchParams.delete("member");
+  url.searchParams.delete("date");
 
   if (view === "calendar") {
     url.searchParams.set("view", "calendar");
@@ -607,11 +836,37 @@ function applyRouteState(view, member, { scrollY = 0 } = {}) {
   closeMobileSidebar();
   closeDayDialog();
 
+  const prevView = activeView;
+  const prevMember = activeMemberFilter;
+  const nextMember = member && fixedEvents[member] ? member : null;
+
+  // Shared-element hero avatar transition:
+  // 1) Home / Members List -> Member Profile
+  // 2) Member Profile -> Members List
+  let heroOpts = {};
+  if (view === "members" && nextMember && (prevView !== "members" || prevMember !== nextMember)) {
+    heroOpts = {
+      heroFromSlug: nextMember,
+      heroFromView: prevView,
+      heroToSlug: nextMember,
+      heroToProfile: true
+    };
+  } else if (prevView === "members" && prevMember && view === "members" && !nextMember) {
+    heroOpts = {
+      heroFromSlug: prevMember,
+      heroFromView: "members",
+      heroToSlug: prevMember,
+      heroToProfile: false
+    };
+  }
+
   activeView = view;
-  activeMemberFilter = member && fixedEvents[member] ? member : null;
+  activeMemberFilter = nextMember;
   updateSidebarMemberStatus();
 
   executeTransition(() => {
+    syncOshiTheme();
+    syncPenlightTheme();
     if (activeView === "calendar") {
       renderCalendarView();
     } else if (activeView === "members") {
@@ -624,7 +879,7 @@ function applyRouteState(view, member, { scrollY = 0 } = {}) {
       renderHomeView();
     }
     syncViewDom(scrollY);
-  });
+  }, heroOpts);
 }
 
 function navigateTo(view, member = null, { replace = false, jumpCalendarToMember = false } = {}) {
@@ -680,14 +935,17 @@ function restoreSavedState() {
     history.scrollRestoration = "manual";
   }
 
-  const { view, member } = parseRouteFromUrl();
+  const { view, member, targetDate } = parseRouteFromUrl();
   const state = history.state;
-  const hasMatchingState = state && state.view === view && (state.member || null) === member;
+  const hasMatchingState = !targetDate && state && state.view === view && (state.member || null) === member;
 
   activeView = view;
   activeMemberFilter = member;
 
-  if (hasMatchingState && state.calendarYear !== undefined && state.calendarMonth !== undefined) {
+  if (targetDate) {
+    currentDate = new Date(targetDate.getFullYear(), targetDate.getMonth(), 1);
+    selectedDate = new Date(targetDate);
+  } else if (hasMatchingState && state.calendarYear !== undefined && state.calendarMonth !== undefined) {
     currentDate = new Date(state.calendarYear, state.calendarMonth, 1);
     const parsedSelected = parseTestDate(state.selectedDate);
     if (parsedSelected) selectedDate = parsedSelected;
@@ -697,10 +955,15 @@ function restoreSavedState() {
 
   const initialScrollY = hasMatchingState ? (state.scrollY ?? 0) : 0;
   renderApp();
+  syncOshiTheme();
+  syncPenlightTheme();
   syncViewDom(initialScrollY);
 
   try {
-    history.replaceState(createHistoryState(initialScrollY), "", buildRouteUrl(view, member));
+    const cleanUrl = targetDate
+      ? `${buildRouteUrl(view, member)}${buildRouteUrl(view, member).includes("?") ? "&" : "?"}date=${formatDateString(targetDate)}`
+      : buildRouteUrl(view, member);
+    history.replaceState(createHistoryState(initialScrollY), "", cleanUrl);
   } catch (e) {}
 }
 
@@ -744,6 +1007,8 @@ function renderApp() {
     renderMemberSpotlightContent(activeMemberFilter);
   }
   updateSidebarMemberStatus();
+  syncOshiTheme();
+  syncPenlightTheme();
   renderedDateKey = formatDateString(new Date());
   scheduleMidnightRollover();
   scheduleFunDayCheck();
@@ -1106,7 +1371,19 @@ function renderStageHtml(items) {
         <div class="stage-meta">
           <time class="stage-date">${formatDisplayDate(item.dateObj)}</time>
           <span class="stage-countdown">${countdown}</span>
-          ${item.isGroup ? "" : renderHeartButtonHtml(slug)}
+          <div class="card-actions-group">
+            ${renderEventShareBtnHtml({
+              type: item.type,
+              label: items.map(i => i.label || getTypeLabel(i.type)).join("・"),
+              character: collageMembers || slug || "",
+              members: collageMembers || item.members || (slug ? [slug] : []),
+              name: item.name || "hololive",
+              emoji: item.emoji,
+              event: collageMembers ? item.event : eventText,
+              dateStr: item.dateStr || formatDateString(item.dateObj)
+            })}
+            ${item.isGroup ? "" : renderHeartButtonHtml(slug)}
+          </div>
         </div>
       </div>
     </article>
@@ -1589,6 +1866,17 @@ function renderPanelEventItemHtml(ev) {
     membersContent = `<div class="item-members-list">${pills}</div>`;
   }
 
+  const shareBtnHtml = renderEventShareBtnHtml({
+    type: ev.type,
+    label: ev.label || getTypeLabel(ev.type),
+    character: multi || firstChar || "",
+    members: pillMembers || (firstChar ? [firstChar] : []),
+    name: memberName || "hololive",
+    emoji: ev.emoji,
+    event: ev.event || `${memberName} ${ev.label || getTypeLabel(ev.type)}`,
+    dateStr: formatDateString(selectedDate)
+  }, "is-mini panel-share-btn");
+
   return `
     <div class="panel-event-item" style="--item-color: ${charColor};" onclick="goToMemberOrCalendar('${firstChar || ""}')">
       ${multi ? renderCollageAvatarHtml(multi, "is-thumb") : renderMemberAvatarHtml(firstChar, ev.emoji, "is-thumb")}
@@ -1599,6 +1887,7 @@ function renderPanelEventItemHtml(ev) {
         ${ev.type === "special" ? `<div class="item-event-title">${ev.event}</div>` : ""}`}
         ${membersContent}
       </div>
+      ${shareBtnHtml}
     </div>
   `;
 }
@@ -1623,8 +1912,9 @@ function setupDayDialog() {
 
   dayDialog.querySelector(".dialog-close-btn").addEventListener("click", closeDayDialog);
 
-  // 點活動或成員會切換頁面，視窗一起關閉
+  // 點活動或成員會切換頁面，視窗一起關閉（點シェア按鈕則不關閉）
   dialogEventsList.addEventListener("click", event => {
+    if (event.target.closest("[data-share-event]")) return;
     if (event.target.closest(".panel-event-item, .mini-member-pill")) closeDayDialog();
   });
 
@@ -1832,7 +2122,11 @@ function renderMemberSpotlightContent(slug) {
   if (memberSpotlightCard) {
     memberSpotlightCard.style.setProperty("--member-color", colorVar);
     memberSpotlightCard.dataset.member = slug;
+    const bannerHtml = member.youtube
+      ? `<div class="member-hero-banner"><img src="images/banners/${slug}.webp" alt="" loading="lazy" width="1280" height="720" onerror="this.parentElement.remove()" /></div>`
+      : "";
     memberSpotlightCard.innerHTML = `
+      ${bannerHtml}
       <div class="member-hero-header">
         <div class="member-hero-photo">
           ${renderMemberAvatarHtml(slug, member.emoji)}
@@ -1881,11 +2175,25 @@ function renderMemberSpotlightContent(slug) {
           const badge = getCountdownBadge(diffDays);
           statusHtml = `<span class="event-status ${badge.className}">${badge.label}</span>`;
         }
+        const evChars = Array.isArray(ev.character) ? ev.character : (ev.character ? [ev.character] : [slug]);
+        const shareBtnHtml = renderEventShareBtnHtml({
+          type: "special",
+          label: "スペシャル",
+          character: evChars.length > 1 ? evChars : slug,
+          members: evChars,
+          name: evChars.map(c => fixedEvents[c]?.name || c).join(" / "),
+          emoji: member.emoji,
+          event: ev.event,
+          dateStr: ev.date
+        }, "is-mini");
         return `
           <div class="timeline-event-item${isPast ? " is-past" : ""}" data-member="${slug}">
             <time class="event-date-tag">${ev.date.replaceAll("-", ".")}</time>
             <div class="event-title-text">${ev.event}</div>
-            ${statusHtml}
+            <div class="timeline-event-footer">
+              ${statusHtml}
+              ${shareBtnHtml}
+            </div>
           </div>
         `;
       }).join("");
@@ -2015,10 +2323,32 @@ function escapeHtml(str) {
   return str.replace(/'/g, "\\'").replace(/"/g, "&quot;");
 }
 
-// Global exposure for inline onclick handlers
+// Global exposure for inline onclick handlers & share-card.js bridge
 window.switchView = switchView;
 window.openMemberSpotlight = openMemberSpotlight;
 window.goToMemberOrCalendar = goToMemberOrCalendar;
 window.clearMemberFocus = clearMemberFocus;
 window.showToast = showToast;
 window.burstMemberOshiMark = burstMemberOshiMark;
+window.fireStageConfetti = fireStageConfetti;
+
+window.HoloKoyomi = {
+  getToday,
+  getFixedEvents: () => fixedEvents,
+  getEntry,
+  getPrimaryMemberSlug,
+  getSubCharactersForMember,
+  getAnniversarySlots,
+  getNextOccurrence,
+  getEventsForDate,
+  getFeaturedEvents,
+  buildUpcomingList,
+  getAllSpecialEvents: () => allSpecialEventsList,
+  getMemberAvatarUrl,
+  formatDateString,
+  formatDisplayDate,
+  weekdayNames,
+  getTypeLabel,
+  showToast,
+  isPenlightActive
+};

@@ -32,10 +32,14 @@
           width: 100%;
           height: auto;
           opacity: var(--alpha);
-          /* 白色羽毛在淺色底上需要陰影才看得出輪廓 */
+          /* 白色羽毛在淺色底上需要陰影才看得出輪廓；應援燈深色模式下改為柔和微光 */
           filter: drop-shadow(0 2px 4px rgb(80 110 140 / .35));
           animation: fun-feather-tumble var(--tumble-dur) ease-in-out var(--delay) infinite alternate backwards;
           -webkit-user-drag: none;
+        }
+
+        html[data-theme="penlight"] .fun-feather img {
+          filter: drop-shadow(0 0 10px rgb(185 220 255 / .42));
         }
 
         @keyframes fun-feather-fall {
@@ -582,7 +586,7 @@
       padding: .9rem 2.6rem .9rem .9rem;
       border: 3px solid var(--notice-color);
       border-radius: var(--radius-lg);
-      background-color: var(--color-white);
+      background-color: var(--surface-card, var(--color-white));
       box-shadow: 6px 6px 0 var(--notice-color), var(--shadow-soft);
       color: var(--color-black);
       font-family: var(--font-main);
@@ -600,7 +604,7 @@
       border: 2px solid var(--notice-color);
       border-radius: 50%;
       overflow: hidden;
-      background-color: color-mix(in srgb, var(--notice-color) 25%, white);
+      background-color: color-mix(in srgb, var(--notice-color) 25%, var(--surface-mix, white));
 
       .avatar-emoji-fallback {
         font-size: 1.8rem;
@@ -609,7 +613,7 @@
 
     .fun-day-notice-label {
       display: block;
-      color: color-mix(in srgb, var(--notice-color) 80%, black);
+      color: color-mix(in oklab, var(--notice-color) 75%, var(--color-black));
       font-family: var(--font-en);
       font-size: .75rem;
       font-weight: 700;

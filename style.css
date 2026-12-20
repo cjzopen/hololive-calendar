@@ -103,10 +103,18 @@
   --color-paper: #F3EFE8;
   --color-paper-soft: #FBF9F5;
   --color-white: color-mix(in srgb, #fff 100%, transparent);
+  --surface-card: #FFFFFF;
+  --surface-mix: #FFFFFF;
   --color-black: #2D3142;
   --color-text: #434343;
   --color-gray: #8C8A86;
   --color-line: #E6E0D6;
+
+  /* Dynamic Oshi Theme Tokens (overridden when html[data-oshi] is set) */
+  --oshi-raw: var(--color-main);
+  --oshi-accent: color-mix(in oklab, var(--oshi-raw) 76%, #262A3B);
+  --oshi-ink: color-mix(in oklab, var(--oshi-raw) 68%, var(--color-black));
+  --oshi-soft: color-mix(in srgb, var(--oshi-raw) 16%, var(--surface-card));
 
   /* Typography */
   --font-title: "Zen Maru Gothic", "Hiragino Maru Gothic ProN", sans-serif;
@@ -408,7 +416,7 @@ input {
     position: absolute;
     inset: 0;
     overflow: hidden;
-    background-color: color-mix(in srgb, var(--cell-color, var(--color-main)) 30%, white);
+    background-color: color-mix(in srgb, var(--cell-color, var(--color-main)) 30%, var(--surface-mix));
 
     /* 中心對準 (--x, --y)，大小 --size 由 app.js 依片數決定 */
     .avatar-img {
@@ -435,8 +443,8 @@ input {
     flex-shrink: 0;
     border-radius: 50%;
     overflow: hidden;
-    background-color: color-mix(in srgb, var(--item-color, var(--color-main)) 30%, white);
-    box-shadow: 0 0 0 3px var(--color-white), 0 0 0 5px color-mix(in srgb, var(--item-color, var(--color-main)) 70%, white);
+    background-color: color-mix(in srgb, var(--item-color, var(--color-main)) 30%, var(--surface-mix));
+    box-shadow: 0 0 0 3px var(--surface-card), 0 0 0 5px color-mix(in srgb, var(--item-color, var(--color-main)) 70%, var(--surface-mix));
 
     .avatar-emoji-fallback {
       font-size: 1.6rem;
@@ -452,7 +460,7 @@ input {
   font-weight: 700;
   padding: .45rem 1.1rem;
   border-radius: var(--radius-full);
-  background-color: var(--color-white);
+  background-color: var(--surface-card);
   color: var(--color-text);
   border: 2px solid var(--color-line);
   cursor: pointer;
@@ -501,7 +509,7 @@ input {
 /* Sidebar Navigation */
 .sidebar {
   width: 240px;
-  background-color: var(--color-white);
+  background-color: var(--surface-card);
   box-shadow: 4px 0 24px color-mix(in srgb, var(--color-black) 5%, transparent);
   padding: 1.75rem 1.1rem;
   display: flex;
@@ -728,7 +736,7 @@ input {
 .hero-banner {
   position: relative;
   isolation: isolate;
-  background-color: var(--color-white);
+  background-color: var(--surface-card);
   border: 2px solid var(--color-main);
   border-radius: var(--radius-lg);
   padding: 2.5rem 2.75rem;
@@ -793,7 +801,7 @@ input {
     flex-shrink: 0;
     position: relative;
     text-align: center;
-    background-color: var(--color-white);
+    background-color: var(--surface-card);
     border: 2px solid var(--color-sub);
     border-radius: var(--radius-md);
     padding: 1.6rem 1.9rem 1.1rem;
@@ -863,8 +871,8 @@ input {
 
 .today-skeleton {
   border-radius: var(--radius-lg);
-  background-color: color-mix(in srgb, var(--color-line) 55%, var(--color-white));
-  background-image: linear-gradient(100deg, transparent 30%, color-mix(in srgb, #fff 70%, transparent) 50%, transparent 70%);
+  background-color: color-mix(in srgb, var(--color-line) 55%, var(--surface-card));
+  background-image: linear-gradient(100deg, transparent 30%, color-mix(in srgb, var(--surface-card) 70%, transparent) 50%, transparent 70%);
   background-size: 200% 100%;
   animation: skeletonShine 1.4s linear infinite;
 }
@@ -891,9 +899,9 @@ input {
   min-height: 340px;
   padding: 3.25rem 3rem 2.5rem;
   border-radius: var(--radius-lg);
-  border: 3px solid color-mix(in srgb, var(--stage-color) 55%, white);
-  background-color: color-mix(in srgb, var(--stage-color) 10%, var(--color-white));
-  box-shadow: 8px 8px 0 color-mix(in srgb, var(--stage-color) 35%, white);
+  border: 3px solid color-mix(in srgb, var(--stage-color) 55%, var(--surface-mix));
+  background-color: color-mix(in srgb, var(--stage-color) 10%, var(--surface-card));
+  box-shadow: 8px 8px 0 color-mix(in srgb, var(--stage-color) 35%, var(--surface-mix));
 
   .stage-bg {
     position: absolute;
@@ -906,7 +914,7 @@ input {
     &::after {
       content: "✦";
       position: absolute;
-      color: color-mix(in srgb, var(--stage-color) 70%, white);
+      color: color-mix(in srgb, var(--stage-color) 70%, var(--surface-mix));
       animation: twinkleKira 1.2s ease-in-out infinite alternate;
     }
 
@@ -997,7 +1005,7 @@ input {
     font-size: clamp(1.6rem, 3.4vw, 2.7rem);
     line-height: 1;
     color: var(--stage-ink);
-    text-shadow: 3px 3px 0 var(--color-white), -1px -1px 0 var(--color-white);
+    text-shadow: 3px 3px 0 var(--surface-card), -1px -1px 0 var(--surface-card);
 
     span {
       display: inline-block;
@@ -1018,7 +1026,7 @@ input {
     font-weight: 700;
     padding: .15rem .7rem;
     border-radius: var(--radius-full);
-    background-color: color-mix(in srgb, var(--pill-color, var(--color-main)) 26%, white);
+    background-color: color-mix(in srgb, var(--pill-color, var(--color-main)) 26%, var(--surface-mix));
     color: var(--color-black);
   }
 
@@ -1115,8 +1123,8 @@ input {
 .today-stage .stage-avatar-wrap .stage-avatar {
   border-radius: 50%;
   overflow: hidden;
-  border: 6px solid var(--color-white);
-  background-image: linear-gradient(150deg, color-mix(in srgb, var(--stage-color) 55%, white), var(--color-white));
+  border: 6px solid var(--surface-card);
+  background-image: linear-gradient(150deg, color-mix(in srgb, var(--stage-color) 55%, var(--surface-mix)), var(--surface-card));
   box-shadow: 0 14px 30px color-mix(in srgb, var(--stage-color) 40%, transparent);
 
   .avatar-emoji-fallback {
@@ -1314,7 +1322,7 @@ input {
     margin: 0;
     padding: 12px 12px 14px;
     border-radius: 10px;
-    background-color: var(--color-white);
+    background-color: var(--surface-card);
     box-shadow: var(--shadow-soft);
     rotate: -4deg;
     animation: teaserBob 3.6s ease-in-out infinite;
@@ -1442,7 +1450,7 @@ input {
   height: 40px;
   border-radius: 50%;
   border: 2px solid var(--color-sub);
-  background-color: var(--color-white);
+  background-color: var(--surface-card);
   color: var(--color-sub);
   font-family: var(--font-en);
   font-size: 1.2rem;
@@ -1616,8 +1624,8 @@ input {
   position: relative;
   display: flex;
   flex-direction: column;
-  background-color: var(--color-white);
-  border: 2px solid color-mix(in srgb, var(--photo-color, var(--color-main)) 75%, white);
+  background-color: var(--surface-card);
+  border: 2px solid color-mix(in srgb, var(--photo-color, var(--color-main)) 75%, var(--surface-mix));
   border-radius: var(--radius-md);
   padding: 10px 10px 12px;
   box-shadow: var(--shadow-soft);
@@ -1626,7 +1634,7 @@ input {
 
   &:hover {
     transform: translateY(-6px) rotate(-1deg);
-    box-shadow: 8px 10px 0 color-mix(in srgb, var(--photo-color, var(--color-main)) 45%, white);
+    box-shadow: 8px 10px 0 color-mix(in srgb, var(--photo-color, var(--color-main)) 45%, var(--surface-mix));
 
     .photo-card-kira {
       animation: twinkleKira .8s ease-in-out infinite alternate;
@@ -1643,7 +1651,7 @@ input {
     aspect-ratio: 1 / 1;
     border-radius: var(--radius-sm);
     overflow: hidden;
-    background-image: linear-gradient(150deg, color-mix(in srgb, var(--photo-color, var(--color-main)) 55%, white), var(--color-white));
+    background-image: linear-gradient(150deg, color-mix(in srgb, var(--photo-color, var(--color-main)) 55%, var(--surface-mix)), var(--surface-card));
 
     .avatar-img {
       transition: transform .4s var(--ease-out);
@@ -1660,7 +1668,7 @@ input {
     height: 68px;
     border-radius: 50%;
     border: 2.5px solid #FF4757;
-    background-color: color-mix(in srgb, #fff 94%, transparent);
+    background-color: color-mix(in srgb, var(--surface-card) 94%, transparent);
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -1807,7 +1815,7 @@ input {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  background-color: var(--color-white);
+  background-color: var(--surface-card);
   border: 2px dashed var(--color-sub);
   border-radius: var(--radius-lg);
   padding: 3rem 2rem;
@@ -1867,7 +1875,7 @@ input {
    View 2: Calendar
    ==================================================== */
 .calendar-top-bar {
-  background-color: var(--color-white);
+  background-color: var(--surface-card);
   border: 2px solid var(--color-sub);
   border-radius: var(--radius-lg);
   box-shadow: var(--shadow-offset-sub);
@@ -2023,7 +2031,7 @@ input {
     padding: .4rem;
     border-radius: var(--radius-md);
     border: 2px solid var(--color-line);
-    background-color: var(--color-white);
+    background-color: var(--surface-card);
     box-shadow: var(--shadow-soft);
     scrollbar-width: thin;
     scrollbar-color: var(--color-line) transparent;
@@ -2060,12 +2068,12 @@ input {
 
   &:hover,
   &:focus-visible {
-    background-color: color-mix(in srgb, var(--option-color) 16%, var(--color-white));
+    background-color: color-mix(in srgb, var(--option-color) 16%, var(--surface-card));
     outline: none;
   }
 
   &:checked {
-    background-color: color-mix(in srgb, var(--option-color) 30%, var(--color-white));
+    background-color: color-mix(in srgb, var(--option-color) 30%, var(--surface-card));
   }
 
   &::checkmark {
@@ -2096,7 +2104,7 @@ input {
   width: 28px;
   height: 28px;
   border-radius: 50%;
-  border: 2px solid color-mix(in srgb, var(--option-color, var(--color-main)) 70%, white);
+  border: 2px solid color-mix(in srgb, var(--option-color, var(--color-main)) 70%, var(--surface-mix));
   object-fit: cover;
 
   &.is-icon {
@@ -2142,7 +2150,7 @@ input {
 
 .calendar-main-column {
   min-width: 0;
-  background-color: var(--color-white);
+  background-color: var(--surface-card);
   border-radius: var(--radius-lg);
   padding: 1.25rem;
   box-shadow: var(--shadow-soft);
@@ -2196,13 +2204,13 @@ input {
     transition: border-color .2s ease, background-color .2s ease, transform .2s var(--ease-pop), box-shadow .2s ease;
 
     &:hover {
-      background-color: var(--color-white);
+      background-color: var(--surface-card);
       border-color: var(--color-sub);
       transform: translateY(-2px);
     }
 
     &.is-today {
-      background-color: var(--color-white);
+      background-color: var(--surface-card);
       border-color: var(--color-main);
 
       .day-number::after {
@@ -2220,7 +2228,7 @@ input {
     }
 
     &.is-active {
-      background-color: var(--color-white);
+      background-color: var(--surface-card);
       border-color: var(--color-sub);
       box-shadow: 4px 4px 0 var(--color-sub);
       transform: translateY(-2px);
@@ -2269,7 +2277,7 @@ input {
         padding: .1rem .45rem;
         border-radius: var(--radius-full);
         color: var(--color-black);
-        background-color: color-mix(in srgb, var(--chip-color, var(--color-main)) 24%, white);
+        background-color: color-mix(in srgb, var(--chip-color, var(--color-main)) 24%, var(--surface-mix));
 
         .chip-emoji { flex-shrink: 0; font-size: .7rem; }
         .chip-text { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -2300,7 +2308,7 @@ input {
 
   .detail-panel-card {
     position: relative;
-    background-color: var(--color-white);
+    background-color: var(--surface-card);
     border: 2px solid var(--color-sub);
     border-radius: var(--radius-lg);
     box-shadow: var(--shadow-offset-sub);
@@ -2351,7 +2359,7 @@ input {
       transition: border-color .2s ease, transform .2s var(--ease-pop);
 
       &:hover {
-        border-color: color-mix(in srgb, var(--item-color, var(--color-main)) 70%, white);
+        border-color: color-mix(in srgb, var(--item-color, var(--color-main)) 70%, var(--surface-mix));
         transform: translateY(-2px);
       }
 
@@ -2386,7 +2394,7 @@ input {
           font-weight: 700;
           padding: .05rem .55rem;
           border-radius: var(--radius-full);
-          background-color: color-mix(in srgb, var(--pill-color, var(--color-main)) 26%, white);
+          background-color: color-mix(in srgb, var(--pill-color, var(--color-main)) 26%, var(--surface-mix));
           color: var(--color-black);
         }
       }
@@ -2426,7 +2434,7 @@ input {
   margin: 0;
   padding: 0;
   border: none;
-  background-color: var(--color-white);
+  background-color: var(--surface-card);
   opacity: 0;
   translate: 0 24px;
   transition: opacity .25s ease, translate .25s var(--ease-out), overlay .25s allow-discrete, display .25s allow-discrete;
@@ -2437,7 +2445,7 @@ input {
   }
 
   &::backdrop {
-    background-color: var(--color-white);
+    background-color: var(--surface-card);
   }
 
   .detail-panel-card {
@@ -2556,7 +2564,8 @@ input {
     padding: .75rem 1.4rem .75rem 2.9rem;
     border-radius: var(--radius-full);
     border: 2px solid var(--color-line);
-    background-color: var(--color-white);
+    background-color: var(--surface-card);
+    color: var(--color-black);
     font-size: 1rem;
     outline: none;
     transition: border-color .2s ease, box-shadow .2s ease;
@@ -2637,7 +2646,7 @@ input {
     }
 
     .member-back-btn {
-      background-color: var(--color-white);
+      background-color: var(--surface-card);
       color: var(--color-sub-deep);
       border: 2px solid var(--color-sub);
 
@@ -2656,21 +2665,44 @@ input {
   .member-spotlight-card {
     --member-ink: color-mix(in oklab, var(--member-color, var(--color-main)) 72%, var(--color-black));
     position: relative;
-    background-color: var(--color-white);
-    border: 2px solid color-mix(in srgb, var(--member-color, var(--color-main)) 75%, white);
+    background-color: var(--surface-card);
+    border: 2px solid color-mix(in srgb, var(--member-color, var(--color-main)) 75%, var(--surface-mix));
     border-radius: var(--radius-lg);
-    box-shadow: 8px 8px 0 color-mix(in srgb, var(--member-color, var(--color-main)) 40%, white);
+    box-shadow: 8px 8px 0 color-mix(in srgb, var(--member-color, var(--color-main)) 40%, var(--surface-mix));
     margin: 0 8px 3.5rem 0;
     overflow: hidden;
 
+    .member-hero-banner {
+      position: relative;
+      height: 170px;
+      overflow: hidden;
+      background-image: linear-gradient(135deg, color-mix(in srgb, var(--member-color, var(--color-main)) 48%, var(--surface-mix)), color-mix(in srgb, var(--member-color, var(--color-main)) 18%, var(--surface-card)));
+
+      img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+      }
+
+      &::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background-image: linear-gradient(to bottom, transparent 30%, color-mix(in srgb, var(--surface-card) 85%, transparent) 100%);
+        pointer-events: none;
+      }
+    }
+
     .member-hero-header {
+      position: relative;
       display: flex;
       align-items: center;
       gap: 2.5rem;
       padding: 2.5rem;
       background-image:
-        repeating-conic-gradient(color-mix(in srgb, var(--member-color, var(--color-main)) 18%, white) 0 25%, transparent 0 50%),
-        linear-gradient(135deg, color-mix(in srgb, var(--member-color, var(--color-main)) 30%, white), var(--color-white) 75%);
+        repeating-conic-gradient(color-mix(in srgb, var(--member-color, var(--color-main)) 18%, var(--surface-mix)) 0 25%, transparent 0 50%),
+        linear-gradient(135deg, color-mix(in srgb, var(--member-color, var(--color-main)) 30%, var(--surface-mix)), var(--surface-card) 75%);
       background-size: 28px 28px, auto;
 
       .member-hero-photo {
@@ -2678,9 +2710,9 @@ input {
         width: 210px;
         aspect-ratio: 1 / 1;
         padding: 10px 10px 34px;
-        background-color: var(--color-white);
+        background-color: var(--surface-card);
         border-radius: var(--radius-sm);
-        box-shadow: 0 14px 30px color-mix(in srgb, var(--color-black) 15%, transparent);
+        box-shadow: 0 14px 30px color-mix(in srgb, #000 18%, transparent);
         transform: rotate(-3deg);
         animation: heroPhotoPop .5s var(--ease-pop) both;
         box-sizing: content-box;
@@ -2688,7 +2720,7 @@ input {
         .member-avatar {
           border-radius: 6px;
           overflow: hidden;
-          background-image: linear-gradient(150deg, color-mix(in srgb, var(--member-color, var(--color-main)) 55%, white), var(--color-white));
+          background-image: linear-gradient(150deg, color-mix(in srgb, var(--member-color, var(--color-main)) 55%, var(--surface-mix)), var(--surface-card));
         }
       }
 
@@ -2724,8 +2756,8 @@ input {
           margin-top: .4rem;
           width: 46px;
           height: 46px;
-          background-color: var(--color-white);
-          box-shadow: 0 4px 12px color-mix(in srgb, var(--color-black) 10%, transparent);
+          background-color: var(--surface-card);
+          box-shadow: 0 4px 12px color-mix(in srgb, #000 12%, transparent);
 
           svg {
             width: 26px;
@@ -2804,7 +2836,7 @@ input {
 
       .timeline-event-item {
         position: relative;
-        background-color: var(--color-white);
+        background-color: var(--surface-card);
         border: 2px solid var(--color-sub);
         border-radius: var(--radius-md);
         box-shadow: var(--shadow-offset-sub);
@@ -2867,7 +2899,7 @@ input {
         padding: 2.5rem 0;
         color: var(--color-gray);
         font-weight: 700;
-        background-color: var(--color-white);
+        background-color: var(--surface-card);
         border: 2px dashed var(--color-line);
         border-radius: var(--radius-md);
       }
@@ -2920,7 +2952,7 @@ input {
 }
 
 .site-footer {
-  background-color: var(--color-white);
+  background-color: var(--surface-card);
   padding: 2rem;
   text-align: center;
 
@@ -2945,8 +2977,8 @@ input {
   position: fixed;
   bottom: 2rem;
   right: 2rem;
-  background-color: var(--color-black);
-  color: var(--color-white);
+  background-color: #1A1E33;
+  color: #FFFFFF;
   padding: .85rem 1.6rem;
   border-radius: var(--radius-full);
   font-size: .95rem;
@@ -3005,7 +3037,7 @@ input {
   padding: 2rem 1.5rem;
   border-radius: var(--radius-lg);
   border: 2px dashed var(--color-sub);
-  background-color: var(--color-white);
+  background-color: var(--surface-card);
   text-align: center;
   font-weight: 700;
   line-height: 1.8;
@@ -3017,6 +3049,8 @@ input {
   .hero-date-box,
   .today-skeleton,
   .members-search-bar,
+  .section-header-actions,
+  .sidebar-theme-box,
   .section-block:has(.upcoming-events-container),
   #today-summary-label,
   #members-list-subview .section-sub {
@@ -3252,6 +3286,680 @@ input {
 
     .member-countdown-grid {
       padding: 1.25rem;
+    }
+  }
+}
+
+/* ====================================================
+   Header Actions, Share Buttons & Penlight Toggle
+   ==================================================== */
+.section-header.has-actions {
+  justify-content: space-between;
+  align-items: center;
+
+  .section-header-main {
+    display: flex;
+    align-items: flex-end;
+    gap: .5rem 1.25rem;
+    flex-wrap: wrap;
+  }
+
+  .section-header-actions {
+    display: flex;
+    align-items: center;
+    gap: .6rem;
+    flex-wrap: wrap;
+  }
+}
+
+.member-profile-nav-actions {
+  display: flex;
+  align-items: center;
+  gap: .65rem;
+  flex-wrap: wrap;
+}
+
+.sidebar-theme-box {
+  margin-bottom: .9rem;
+}
+
+.penlight-toggle-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .35rem;
+  font-size: .88rem;
+  font-weight: 800;
+  padding: .48rem 1.05rem;
+  border-radius: var(--radius-full);
+  background-color: var(--surface-card);
+  color: var(--color-text);
+  border: 2px solid var(--color-line);
+  transition: transform .2s var(--ease-pop), background-color .25s ease, border-color .25s ease, color .25s ease, box-shadow .25s ease;
+
+  &.is-sidebar {
+    width: 100%;
+    padding: .62rem 1rem;
+  }
+
+  &:hover {
+    transform: translateY(-2px);
+    border-color: var(--color-sub);
+    color: var(--color-sub-deep);
+  }
+
+  &[aria-pressed="true"] {
+    background-image: linear-gradient(135deg, #1E2448, #2A1F4D);
+    border-color: var(--oshi-raw, var(--color-sub));
+    color: #FFFFFF;
+    box-shadow: 0 0 18px color-mix(in srgb, var(--oshi-raw, var(--color-sub)) 52%, transparent);
+  }
+}
+
+.btn-share-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .3rem;
+  font-size: .88rem;
+  font-weight: 800;
+  padding: .5rem 1.15rem;
+  border-radius: var(--radius-full);
+  background-color: var(--color-main);
+  color: #FFFFFF;
+  box-shadow: 0 4px 12px color-mix(in srgb, var(--color-main) 28%, transparent);
+  transition: transform .2s var(--ease-pop), box-shadow .2s ease, background-color .2s ease;
+
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px color-mix(in srgb, var(--color-main) 40%, transparent);
+  }
+
+  &.is-oshi {
+    font-size: .92rem;
+    padding: .6rem 1.3rem;
+    background-color: var(--oshi-accent, var(--color-main));
+    box-shadow: 0 4px 14px color-mix(in srgb, var(--oshi-raw, var(--color-main)) 35%, transparent);
+  }
+}
+
+.card-actions-group {
+  display: inline-flex;
+  align-items: center;
+  gap: .25rem;
+}
+
+.icon-share-btn {
+  flex-shrink: 0;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-gray);
+  background-color: color-mix(in srgb, var(--color-line) 42%, transparent);
+  transition: transform .22s var(--ease-pop), background-color .2s ease, color .2s ease;
+
+  .icon {
+    margin-inline-end: 0;
+    width: 1.05rem;
+    height: 1.05rem;
+  }
+
+  &:hover {
+    transform: scale(1.1);
+    background-color: color-mix(in srgb, var(--oshi-raw, var(--color-sub)) 22%, var(--surface-card));
+    color: var(--oshi-ink, var(--color-sub-deep));
+  }
+
+  &.is-mini {
+    width: 32px;
+    height: 32px;
+  }
+}
+
+.panel-event-item {
+  position: relative;
+
+  .item-body {
+    flex-grow: 1;
+  }
+
+  .panel-share-btn {
+    align-self: center;
+    margin-left: auto;
+  }
+}
+
+.timeline-event-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .5rem;
+  margin-top: .75rem;
+
+  .event-status {
+    margin-top: 0 !important;
+  }
+}
+
+/* ====================================================
+   Oshi Theme (推色主題: html[data-oshi])
+   ==================================================== */
+html[data-oshi] {
+  body {
+    background-image:
+      radial-gradient(ellipse 90% 360px at 50% 0%, color-mix(in srgb, var(--oshi-raw) 18%, transparent), transparent 72%),
+      radial-gradient(color-mix(in srgb, var(--color-black) 4.5%, transparent) 1px, transparent 1px);
+    background-size: 100% 360px, 6px 6px;
+    background-repeat: no-repeat, repeat;
+  }
+
+  .sidebar .sidebar-nav .nav-item.active {
+    background-color: var(--oshi-accent);
+  }
+
+  .sidebar .sidebar-member-status:not(:empty) {
+    border-color: var(--oshi-accent);
+    background-color: var(--oshi-soft);
+
+    .status-title {
+      color: var(--oshi-ink);
+    }
+
+    .btn-clear-member {
+      background-color: var(--oshi-accent);
+      color: #FFFFFF;
+    }
+  }
+
+  .menu-toggle {
+    background-color: var(--oshi-accent);
+  }
+
+  .section-ttl {
+    &::before {
+      border-color: var(--oshi-accent);
+    }
+    &::after {
+      background-color: var(--oshi-accent);
+    }
+    .ttl-en {
+      color: var(--oshi-ink);
+      &::after {
+        background-color: var(--oshi-raw);
+        opacity: .42;
+      }
+    }
+  }
+
+  .calendar-top-bar {
+    border-color: var(--oshi-accent);
+    box-shadow: 6px 6px 0 color-mix(in srgb, var(--oshi-raw) 65%, var(--surface-mix));
+  }
+
+  .calendar-member-filter-banner {
+    background-color: var(--oshi-soft);
+    border-color: var(--oshi-accent);
+
+    .filter-desc {
+      color: var(--oshi-ink);
+    }
+
+    .btn-clear-filter {
+      background-color: var(--oshi-accent);
+    }
+  }
+
+  .calendar-cards-grid .day-cell.is-active {
+    border-color: var(--oshi-accent);
+    box-shadow: 4px 4px 0 var(--oshi-accent);
+  }
+
+  .calendar-detail-panel .detail-panel-card {
+    border-color: var(--oshi-accent);
+    box-shadow: 6px 6px 0 color-mix(in srgb, var(--oshi-raw) 60%, var(--surface-mix));
+
+    .detail-badge {
+      background-color: var(--oshi-accent);
+      &::before {
+        background-color: color-mix(in oklab, var(--oshi-accent) 75%, #000);
+      }
+    }
+  }
+
+  .member-profile-subview {
+    .member-back-btn {
+      border-color: var(--oshi-accent);
+      color: var(--oshi-ink);
+
+      &:hover {
+        background-color: var(--oshi-accent);
+        color: #FFFFFF;
+      }
+    }
+
+    .member-view-calendar-btn {
+      background-color: var(--oshi-accent);
+    }
+
+    .member-spotlight-card .member-countdown-grid .member-date-card {
+      border: 1.5px solid color-mix(in srgb, var(--oshi-raw) 32%, var(--color-line));
+
+      .date-card-label {
+        background-color: var(--oshi-accent);
+      }
+
+      .date-card-countdown {
+        color: var(--oshi-ink);
+      }
+    }
+
+    .member-timeline-block .member-events-timeline .timeline-event-item:not(.is-past) {
+      border-color: var(--oshi-accent);
+      box-shadow: 6px 6px 0 color-mix(in srgb, var(--oshi-raw) 52%, var(--surface-mix));
+
+      .event-date-tag {
+        background-color: var(--oshi-accent);
+        &::before {
+          background-color: color-mix(in oklab, var(--oshi-accent) 75%, #000);
+        }
+      }
+    }
+  }
+}
+
+/* ====================================================
+   Penlight Live Dark Mode (應援燈模式: html[data-theme="penlight"])
+   ==================================================== */
+html[data-theme="penlight"] {
+  color-scheme: dark;
+  --color-paper: #0D1020;
+  --color-paper-soft: #151A30;
+  --surface-card: #1A203A;
+  --surface-mix: #1A203A;
+  --color-black: #F4F7FF;
+  --color-text: #D7DEF5;
+  --color-gray: #929CC2;
+  --color-line: #2B3458;
+  --color-main-light: color-mix(in srgb, var(--color-main) 22%, #1A203A);
+  --color-sub-light: color-mix(in srgb, var(--color-sub) 22%, #1A203A);
+  --shadow-soft: 0 14px 32px rgb(0 0 0 / .42);
+
+  --oshi-accent: color-mix(in oklab, var(--oshi-raw) 80%, #4A5588);
+  --oshi-ink: color-mix(in oklab, var(--oshi-raw) 78%, #FFFFFF);
+  --oshi-soft: color-mix(in srgb, var(--oshi-raw) 20%, #1A203A);
+
+  body {
+    background-image:
+      radial-gradient(ellipse 85% 420px at 50% 0%, color-mix(in srgb, var(--oshi-raw, var(--color-sub)) 22%, transparent), transparent 75%),
+      radial-gradient(ellipse 60% 340px at 85% 15%, color-mix(in srgb, var(--color-main) 14%, transparent), transparent 70%),
+      radial-gradient(rgb(255 255 255 / .055) 1px, transparent 1px);
+    background-size: 100% 420px, 100% 420px, 8px 8px;
+    background-repeat: no-repeat, no-repeat, repeat;
+  }
+
+  .hero-banner {
+    border-color: color-mix(in srgb, var(--color-main) 80%, #fff);
+    box-shadow: 0 0 28px color-mix(in srgb, var(--color-main) 24%, transparent);
+
+    &::before {
+      opacity: .22;
+    }
+  }
+
+  /* Today Stage: Concert Penlight Glow */
+  .today-stage {
+    --stage-ink: color-mix(in oklab, var(--stage-color) 76%, #FFFFFF);
+    border-color: color-mix(in srgb, var(--stage-color) 82%, #FFFFFF);
+    background-color: color-mix(in srgb, var(--stage-color) 16%, #141932);
+    box-shadow:
+      0 0 34px color-mix(in srgb, var(--stage-color) 36%, transparent),
+      0 0 2px 1px color-mix(in srgb, var(--stage-color) 55%, transparent) inset;
+
+    /* 應援燈雙光束（所有類型的今日舞台在ペンライト模式下都有柔和螢光棒光束） */
+    &::after {
+      content: "";
+      position: absolute;
+      inset: auto -10% -25% -10%;
+      height: 65%;
+      z-index: 0;
+      pointer-events: none;
+      background-image:
+        radial-gradient(ellipse 35% 80% at 22% 100%, color-mix(in srgb, var(--stage-color) 36%, transparent), transparent 75%),
+        radial-gradient(ellipse 35% 80% at 78% 100%, color-mix(in srgb, var(--color-sub) 26%, transparent), transparent 75%);
+      animation: penlightWave 3.6s ease-in-out infinite alternate;
+    }
+
+    .stage-spot {
+      background-image: linear-gradient(to bottom, color-mix(in srgb, var(--stage-color) 45%, rgb(255 255 255 / .45)), transparent 90%);
+    }
+
+    .stage-ring {
+      filter: drop-shadow(0 0 10px var(--stage-color));
+    }
+
+    .stage-avatar-wrap .stage-avatar {
+      border-color: color-mix(in srgb, var(--stage-color) 70%, #FFFFFF);
+      box-shadow: 0 0 28px color-mix(in srgb, var(--stage-color) 55%, transparent);
+    }
+  }
+
+  .photo-card,
+  .member-card {
+    --photo-ink: color-mix(in oklab, var(--photo-color, var(--color-main)) 76%, #FFFFFF);
+    border-color: color-mix(in srgb, var(--photo-color, var(--color-main)) 62%, #2B3458);
+
+    &:hover {
+      box-shadow:
+        0 0 22px color-mix(in srgb, var(--photo-color, var(--color-main)) 38%, transparent),
+        6px 8px 0 color-mix(in srgb, var(--photo-color, var(--color-main)) 55%, #151A30);
+    }
+  }
+
+  .member-spotlight-card {
+    --member-ink: color-mix(in oklab, var(--member-color, var(--color-main)) 78%, #FFFFFF);
+    box-shadow:
+      0 0 32px color-mix(in srgb, var(--member-color, var(--color-main)) 32%, transparent),
+      8px 8px 0 color-mix(in srgb, var(--member-color, var(--color-main)) 48%, #151A30);
+  }
+
+  .koyomi-toast {
+    background-color: #242C50;
+    border: 1.5px solid var(--color-sub);
+    box-shadow: 0 10px 30px rgb(0 0 0 / .55);
+  }
+}
+
+/* Fun-days 全螢幕特效（七夕、いい推しの日）演出中：暫停應援燈背景動態光效避免搶戲 */
+html[data-theme="penlight"]:is([data-fun-day="tanabata"], [data-fun-day="oshi"]) {
+  .today-stage::after,
+  .today-stage .stage-spot,
+  .today-stage .stage-rays {
+    animation-play-state: paused;
+    opacity: .2;
+  }
+}
+
+@keyframes penlightWave {
+  from {
+    opacity: .65;
+    transform: translateY(6px) scaleX(.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(-4px) scaleX(1.03);
+  }
+}
+
+/* ====================================================
+   View Transitions API
+   ==================================================== */
+html.is-vt-running {
+  .page-view.active,
+  .member-profile-subview,
+  .member-profile-subview .member-spotlight-card .member-hero-header .member-hero-photo {
+    animation: none !important;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .sidebar {
+    view-transition-name: site-sidebar;
+  }
+
+  .menu-toggle {
+    view-transition-name: site-menu-toggle;
+  }
+
+  ::view-transition-old(root) {
+    animation: vtFadeOut .18s var(--ease-out) both;
+  }
+
+  ::view-transition-new(root) {
+    animation: vtFadeIn .26s var(--ease-out) both;
+  }
+
+  ::view-transition-group(oshi-hero-avatar) {
+    animation-duration: .34s;
+    animation-timing-function: cubic-bezier(.22, 1, .36, 1);
+  }
+}
+
+@keyframes vtFadeOut {
+  to {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes vtFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+
+/* ====================================================
+   Dynamic Share Card Dialog (<dialog class="share-dialog">)
+   ==================================================== */
+:root:has(.share-dialog[open]) {
+  overflow: hidden;
+}
+
+.share-dialog {
+  margin: auto;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: var(--color-text);
+  width: min(760px, calc(100vw - 24px));
+  max-height: calc(100dvh - 24px);
+  overflow: visible;
+  opacity: 0;
+  translate: 0 18px;
+  scale: .97;
+  transition:
+    opacity .24s ease,
+    translate .26s var(--ease-out),
+    scale .26s var(--ease-out),
+    overlay .26s allow-discrete,
+    display .26s allow-discrete;
+
+  &[open] {
+    opacity: 1;
+    translate: 0 0;
+    scale: 1;
+  }
+
+  &::backdrop {
+    background-color: rgb(12 15 30 / .62);
+    backdrop-filter: blur(5px);
+    opacity: 0;
+    transition: opacity .24s ease, overlay .24s allow-discrete, display .24s allow-discrete;
+  }
+
+  &[open]::backdrop {
+    opacity: 1;
+  }
+}
+
+@starting-style {
+  .share-dialog[open] {
+    opacity: 0;
+    translate: 0 18px;
+    scale: .97;
+  }
+  .share-dialog[open]::backdrop {
+    opacity: 0;
+  }
+}
+
+.share-dialog-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  max-height: calc(100dvh - 24px);
+  overflow-y: auto;
+  background-color: var(--surface-card);
+  border: 2.5px solid var(--oshi-accent, var(--color-sub));
+  border-radius: var(--radius-lg);
+  box-shadow: 0 24px 60px rgb(0 0 0 / .32);
+  padding: 1.5rem 1.5rem 1.35rem;
+}
+
+.share-dialog-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+
+  .detail-badge {
+    margin-bottom: .35rem;
+    font-size: .72rem;
+  }
+
+  .share-dialog-title {
+    font-family: var(--font-title);
+    font-weight: 900;
+    font-size: 1.3rem;
+    color: var(--color-black);
+    line-height: 1.3;
+  }
+
+  .dialog-close-btn {
+    flex-shrink: 0;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    font-size: 1.05rem;
+    color: var(--color-gray);
+    background-color: var(--color-paper-soft);
+    transition: transform .2s var(--ease-pop), background-color .2s ease, color .2s ease;
+
+    &:hover {
+      transform: scale(1.08);
+      background-color: var(--color-main-light);
+      color: var(--color-main);
+    }
+  }
+}
+
+.share-dialog-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .65rem;
+  flex-wrap: wrap;
+}
+
+.share-segmented {
+  display: inline-flex;
+  padding: 3px;
+  border-radius: var(--radius-full);
+  background-color: var(--color-paper-soft);
+  border: 1.5px solid var(--color-line);
+  gap: 3px;
+
+  .share-seg-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: .25rem;
+    padding: .35rem .85rem;
+    border-radius: var(--radius-full);
+    font-size: .82rem;
+    font-weight: 800;
+    color: var(--color-gray);
+    transition: background-color .2s ease, color .2s ease;
+
+    &.active {
+      background-color: var(--oshi-accent, var(--color-sub));
+      color: #FFFFFF;
+    }
+  }
+}
+
+.share-preview-stage {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--color-paper-soft);
+  border: 1.5px dashed var(--color-line);
+  border-radius: var(--radius-md);
+  padding: .85rem;
+  min-height: 220px;
+
+  canvas {
+    display: block;
+    max-width: 100%;
+    max-height: min(52dvh, 460px);
+    width: auto;
+    height: auto;
+    border-radius: var(--radius-sm);
+    box-shadow: 0 10px 28px rgb(0 0 0 / .2);
+  }
+}
+
+.share-dialog-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: .6rem;
+  flex-wrap: wrap;
+}
+
+.share-action-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .35rem;
+  padding: .62rem 1.15rem;
+  border-radius: var(--radius-full);
+  font-size: .9rem;
+  font-weight: 800;
+  background-color: var(--color-paper-soft);
+  color: var(--color-black);
+  border: 2px solid var(--color-line);
+  transition: transform .2s var(--ease-pop), border-color .2s ease, background-color .2s ease, color .2s ease;
+
+  &:hover {
+    transform: translateY(-2px);
+    border-color: var(--oshi-accent, var(--color-sub));
+  }
+
+  &.is-primary {
+    background-color: var(--oshi-accent, var(--color-main));
+    border-color: var(--oshi-accent, var(--color-main));
+    color: #FFFFFF;
+  }
+
+  &.is-x {
+    background-color: #11141A;
+    border-color: #2B3345;
+    color: #FFFFFF;
+
+    .x-logo-icon {
+      flex-shrink: 0;
+    }
+  }
+}
+
+@media (max-width: 768px) {
+  .section-header.has-actions {
+    align-items: flex-start;
+  }
+
+  .share-dialog-card {
+    padding: 1.15rem;
+  }
+
+  .share-dialog-actions {
+    justify-content: stretch;
+
+    .share-action-btn {
+      flex: 1 1 calc(50% - .4rem);
     }
   }
 }
