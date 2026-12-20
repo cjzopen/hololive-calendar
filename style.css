@@ -4233,20 +4233,271 @@ html[data-theme="penlight"]:is([data-fun-day="tanabata"], [data-fun-day="oshi"])
     color: #FFFFFF;
   }
 
-  &.is-x {
-    background-color: #11141A;
-    border-color: #2B3345;
+  &.is-twitter {
+    background-color: #1DA1F2;
+    border-color: #1DA1F2;
     color: #FFFFFF;
 
-    .x-logo-icon {
-      flex-shrink: 0;
+    &:hover {
+      background-color: #1A91DA;
+      border-color: #1A91DA;
     }
+  }
+}
+
+/* ====================================================
+   Member Bio, Social Links, Event Official Link & Prominent Upcoming Block
+   ==================================================== */
+.member-hero-heading-row {
+  display: flex;
+  align-items: center;
+  gap: .85rem;
+  flex-wrap: wrap;
+  flex-wrap: balance;
+}
+
+.member-profile-bio-slot:not(:empty) {
+  margin-top: .7rem;
+  max-width: 64ch;
+}
+
+.member-hero-bio {
+  font-size: .92rem;
+  line-height: 1.7;
+  color: var(--color-text);
+  white-space: pre-line;
+}
+
+.member-profile-links-slot:not(:empty) {
+  margin-top: .85rem;
+}
+
+.member-social-links {
+  display: flex;
+  align-items: center;
+  gap: .45rem;
+  flex-wrap: wrap;
+  flex-wrap: balance;
+}
+
+.social-link-pill {
+  --sns-color: var(--oshi-accent, var(--color-sub));
+  display: inline-flex;
+  align-items: center;
+  gap: .3rem;
+  padding: .34rem .82rem;
+  border-radius: var(--radius-full);
+  font-size: .8rem;
+  font-weight: 800;
+  text-decoration: none;
+  background-color: var(--surface-card);
+  color: var(--color-black);
+  border: 1.5px solid color-mix(in srgb, var(--sns-color) 55%, var(--color-line));
+  transition: transform .2s var(--ease-pop), background-color .2s ease, border-color .2s ease, color .2s ease;
+
+  .icon {
+    color: var(--sns-color);
+    margin-inline-end: 0;
+  }
+
+  &:hover {
+    transform: translateY(-2px);
+    background-color: var(--sns-color);
+    border-color: var(--sns-color);
+    color: #FFFFFF;
+
+    .icon {
+      color: #FFFFFF;
+    }
+  }
+
+  &.is-youtube   { --sns-color: #FF0033; }
+  &.is-twitter   { --sns-color: #1DA1F2; }
+  &.is-twitch    { --sns-color: #9146FF; }
+  &.is-tiktok    { --sns-color: #FE2C55; }
+  &.is-instagram { --sns-color: #E1306C; }
+  &.is-facebook  { --sns-color: #1877F2; }
+  &.is-bilibili  { --sns-color: #00A1D6; }
+}
+
+.btn-event-official {
+  display: inline-flex;
+  align-items: center;
+  gap: .3rem;
+  padding: .36rem .88rem;
+  border-radius: var(--radius-full);
+  font-size: .82rem;
+  font-weight: 800;
+  text-decoration: none;
+  background-color: var(--surface-card);
+  color: var(--oshi-ink, var(--color-sub-deep));
+  border: 2px solid var(--oshi-accent, var(--color-sub));
+  transition: transform .2s var(--ease-pop), background-color .2s ease, color .2s ease;
+
+  .icon {
+    width: .92rem;
+    height: .92rem;
+  }
+
+  &:hover {
+    transform: translateY(-2px);
+    background-color: var(--oshi-accent, var(--color-sub));
+    color: #FFFFFF;
+  }
+
+  &.is-mini {
+    padding: .22rem .68rem;
+    font-size: .75rem;
+    border-width: 1.5px;
+  }
+}
+
+.item-event-links {
+  margin-top: .35rem;
+}
+
+/* 成員頁：未到期活動醒目區塊（位於頭像與名字正下方、倒數卡片上方，一行一個減少換行） */
+.member-upcoming-strip {
+  padding: 1.35rem 2.5rem .25rem;
+  border-top: 2px dashed color-mix(in srgb, var(--oshi-raw, var(--color-main)) 40%, var(--color-line));
+  background-color: color-mix(in srgb, var(--oshi-raw, var(--color-main)) 7%, var(--surface-card));
+
+  .upcoming-strip-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: .75rem;
+    flex-wrap: wrap;
+    flex-wrap: balance;
+    margin-bottom: .85rem;
+  }
+
+  .upcoming-strip-badge {
+    display: inline-flex;
+    align-items: center;
+    font-family: var(--font-en);
+    font-size: .8rem;
+    font-weight: 700;
+    letter-spacing: .08em;
+    padding: .22rem .85rem;
+    border-radius: var(--radius-full);
+    background-color: var(--oshi-accent, var(--color-main));
+    color: #FFFFFF;
+  }
+
+  .upcoming-strip-count {
+    font-size: .84rem;
+    font-weight: 800;
+    color: var(--oshi-ink, var(--color-main));
+  }
+}
+
+.member-upcoming-list {
+  display: flex;
+  flex-direction: column;
+  gap: .75rem;
+}
+
+.member-upcoming-card {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: .8rem 1.15rem;
+  padding: .9rem 1.2rem;
+  border-radius: var(--radius-md);
+  background-color: var(--surface-card);
+  border: 2px solid var(--oshi-accent, var(--color-main));
+  box-shadow: 5px 5px 0 color-mix(in srgb, var(--oshi-raw, var(--color-main)) 42%, var(--surface-mix));
+  transition: transform .2s var(--ease-pop);
+
+  &:hover {
+    transform: translateY(-2px);
+  }
+
+  .upcoming-card-top {
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+
+    .event-date-tag {
+      font-size: .9rem;
+      background-color: var(--oshi-accent, var(--color-main));
+
+      &::before {
+        background-color: color-mix(in oklab, var(--oshi-accent, var(--color-main)) 75%, #000);
+      }
+    }
+  }
+
+  .upcoming-countdown-pill {
+    display: inline-flex;
+    align-items: center;
+    padding: .22rem .75rem;
+    border-radius: var(--radius-full);
+    font-family: var(--font-main);
+    font-size: .82rem;
+    font-weight: 900;
+    white-space: nowrap;
+    background-color: var(--color-main);
+    color: #FFFFFF;
+
+    &.is-today {
+      background-color: #FF4757;
+    }
+
+    &.is-tomorrow {
+      background-color: #FF8C00;
+    }
+  }
+
+  .upcoming-card-title {
+    flex: 1 1 auto;
+    min-width: 0;
+    font-family: var(--font-title);
+    font-weight: 900;
+    font-size: 1.05rem;
+    line-height: 1.45;
+    color: var(--color-black);
+  }
+
+  .upcoming-card-actions {
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    gap: .45rem;
+    margin-left: auto;
   }
 }
 
 @media (max-width: 768px) {
   .section-header.has-actions {
     align-items: flex-start;
+  }
+
+  .member-hero-heading-row,
+  .member-social-links {
+    justify-content: center;
+  }
+
+  .member-upcoming-strip {
+    padding: 1.1rem 1.25rem .25rem;
+  }
+
+  .member-upcoming-card {
+    flex-direction: column;
+    align-items: stretch;
+    gap: .65rem;
+    padding: .9rem 1rem;
+
+    .upcoming-card-top {
+      justify-content: space-between;
+    }
+
+    .upcoming-card-actions {
+      margin-left: 0;
+      justify-content: flex-end;
+    }
   }
 
   .share-dialog-card {

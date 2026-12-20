@@ -923,7 +923,8 @@
         "2026-10-21",
         "2026-11-07",
         "2026-11-12"
-      ]
+      ],
+      "url": "https://hoshimachi-suisei-fc.jp/s/hs/page/arena_tour_2026"
     }
   ],
   "ReGLOSS3周年記念おしゃべりフェス": [
@@ -969,7 +970,8 @@
     {
       "type": "special",
       "character": "sora",
-      "date": "2026-11-07"
+      "date": "2026-11-07",
+      "url": "https://tokinosora-live.com/sorapa2026-pia-arena-mm/"
     }
   ],
   "ホロライブわちゃわちゃ学園祭": [
@@ -979,7 +981,8 @@
         "choco", "noel", "lamy", "nene",
         "polka", "riona", "chihaya", "vivi"
       ],
-      "date": "2026-11-14"
+      "date": "2026-11-14",
+      "url": "https://stage-event.hololivepro.com/"
     },
     {
       "type": "special",
@@ -987,7 +990,8 @@
         "roboco", "aki", "matsuri", "watame",
         "laplus", "koyori", "ririka", "raden"
       ],
-      "date": "2026-11-15"
+      "date": "2026-11-15",
+      "url": "https://stage-event.hololivepro.com/"
     }
   ],
   "ReGLOSS AR LIVE「X-ReCHORD」": [
@@ -999,28 +1003,32 @@
         "raden",
         "hajime"
       ],
-      "date": "2026-11-29"
+      "date": "2026-11-29",
+      "url": "https://x-rechord.hololivepro.com/"
     }
   ],
   "Hakos Baelz 1st Concert “REGALIA”": [
     {
       "type": "special",
       "character": "bae",
-      "date": "2026-12-01"
+      "date": "2026-12-01",
+      "url": "https://regalia.hololivepro.com/"
     }
   ],
   "鷹嶺ルイ1stライブ “REBELLION”": [
     {
       "type": "special",
       "character": "lui",
-      "date": "2026-12-16"
+      "date": "2026-12-16",
+      "url": "https://rebellion.hololivepro.com/"
     }
   ],
   "Hakui Koyori 1st Live “Dream Spark”": [
     {
       "type": "special",
       "character": "koyori",
-      "date": "2026-12-22"
+      "date": "2026-12-22",
+      "url": "https://dream-spark.hololivepro.com/"
     }
   ],
   "hololive RECORDS MUSIC STAGE 2027": [
@@ -1030,7 +1038,8 @@
         "azki", "bae", "miko",
         "kanade", "ririka", "raden", "hajime"
       ],
-      "date": "2027-01-09"
+      "date": "2027-01-09",
+      "url": "https://hololive-records.com/musicstage2027/"
     },
     {
       "type": "special",
@@ -1038,7 +1047,8 @@
         "watame", "kobo", "fubuki",
         "riona", "niko", "su", "chihaya", "vivi"
       ],
-      "date": "2027-01-10"
+      "date": "2027-01-10",
+      "url": "https://hololive-records.com/musicstage2027/"
     }
   ],
   "AyaFubuMi 1st Live「百花繚乱あやふぶみ」": [
@@ -1052,7 +1062,8 @@
       "date": [
         "2027-02-13",
         "2027-02-14"
-      ]
+      ],
+      "url": "https://hyakka-ryoran-ayafubumi.hololivepro.com/"
     }
   ],
   "8th fes. Brand-New Fanfare": [
@@ -1063,7 +1074,8 @@
         "2027-03-12",
         "2027-03-13",
         "2027-03-14"
-      ]
+      ],
+      "url": "https://hololivesuperexpo.hololivepro.com/2027/"
     }
   ]
 }

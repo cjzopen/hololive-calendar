@@ -56,7 +56,7 @@
           </div>
 
           <div class="share-segmented u-hidden" id="share-ratio-group" role="group" aria-label="カードサイズ">
-            <button type="button" class="share-seg-btn active" data-share-ratio="landscape">横長 (X / PC)</button>
+            <button type="button" class="share-seg-btn active" data-share-ratio="landscape">横長 (Twitter / PC)</button>
             <button type="button" class="share-seg-btn" data-share-ratio="portrait">縦長 (ストーリー)</button>
           </div>
         </div>
@@ -72,11 +72,9 @@
           <button type="button" id="share-copy-btn" class="share-action-btn">
             <i class="icon" data-lucide="copy"></i>画像をコピー
           </button>
-          <button type="button" id="share-x-btn" class="share-action-btn is-x">
-            <svg class="x-logo-icon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
-              <path fill="currentColor" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
-            </svg>
-            <span>X でポスト</span>
+          <button type="button" id="share-twitter-btn" class="share-action-btn is-twitter">
+            <i class="icon is-solo" data-lucide="twitter"></i>
+            <span>Twitter でツイート</span>
           </button>
           <button type="button" id="share-native-btn" class="share-action-btn u-hidden">
             <i class="icon" data-lucide="share-2"></i>アプリで共有
@@ -98,7 +96,7 @@
     const closeBtn = dialog.querySelector("#share-dialog-close");
     const downloadBtn = dialog.querySelector("#share-download-btn");
     const copyBtn = dialog.querySelector("#share-copy-btn");
-    const xBtn = dialog.querySelector("#share-x-btn");
+    const twitterBtn = dialog.querySelector("#share-twitter-btn");
     const nativeBtn = dialog.querySelector("#share-native-btn");
 
     try {
@@ -156,7 +154,7 @@
       }
     });
 
-    xBtn?.addEventListener("click", () => {
+    twitterBtn?.addEventListener("click", () => {
       const intent = new URL("https://twitter.com/intent/tweet");
       intent.searchParams.set("text", latestMeta.text);
       intent.searchParams.set("url", latestMeta.url);
@@ -167,7 +165,7 @@
           if (!blob) return;
           return navigator.clipboard.write([new ClipboardItem({ "image/png": blob })]);
         }).then(() => {
-          window.HoloKoyomi?.showToast("📋 カード画像もコピーしました！X の投稿画面で貼り付け（Ctrl+V）できます");
+          window.HoloKoyomi?.showToast("📋 カード画像もコピーしました！Twitter の投稿画面で貼り付け（Ctrl+V）できます");
         }).catch(() => {});
       }
     });
