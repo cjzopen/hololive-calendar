@@ -2246,6 +2246,7 @@ const SOCIAL_PLATFORM_META = {
   instagram:   { label: "Instagram",      icon: "instagram",     cls: "is-instagram" },
   facebook:    { label: "Facebook",       icon: "globe",         cls: "is-facebook" },
   bilibili:    { label: "Bilibili",       icon: "globe",         cls: "is-bilibili" },
+  pixiv:       { label: "pixiv",          icon: "external-link", cls: "is-pixiv" },
   marshmallow: { label: "マシュマロ",      icon: "external-link", cls: "is-other" }
 };
 
@@ -2277,7 +2278,7 @@ function renderSocialLinksHtml(slug, member, profile) {
     });
   }
   const links = profile?.links || {};
-  for (const key of ["twitter", "twitch", "tiktok", "instagram", "facebook", "bilibili", "marshmallow"]) {
+  for (const key of ["twitter", "twitch", "tiktok", "instagram", "facebook", "bilibili", "pixiv", "marshmallow"]) {
     items.push(...normalizeLinkEntries(links[key], key));
   }
   if (items.length === 0) return "";
@@ -2302,12 +2303,34 @@ function renderMemberBioHtml(profile) {
   return `<p class="member-hero-bio">${safeBio}</p>`;
 }
 
+function renderMemberTagsHtml(profile) {
+  const tags = Array.isArray(profile?.tags) ? profile.tags : [];
+  if (tags.length === 0) return "";
+  const items = tags
+    .filter(item => item?.tag)
+    .map(item => {
+      const rawTag = String(item.tag).trim();
+      const hashtag = rawTag.startsWith("#") ? rawTag : `#${rawTag}`;
+      const query = encodeURIComponent(hashtag.slice(1));
+      const label = item.label ? `<span class="member-hashtag-label">${escapeHtml(item.label)}</span>` : "";
+      return `
+        <a class="member-hashtag-pill" href="https://x.com/hashtag/${query}" target="_blank" rel="noopener noreferrer">
+          ${label}<span class="member-hashtag-value">${escapeHtml(hashtag)}</span>
+        </a>
+      `;
+    });
+  if (items.length === 0) return "";
+  return `<div class="member-hashtag-list" aria-label="ハッシュタグ">${items.join("")}</div>`;
+}
+
 function applyMemberProfileDetails(slug, member, profile) {
   if (!memberSpotlightCard || memberSpotlightCard.dataset.member !== slug) return;
   const bioSlot = memberSpotlightCard.querySelector(".member-profile-bio-slot");
   const linksSlot = memberSpotlightCard.querySelector(".member-profile-links-slot");
+  const tagsSlot = memberSpotlightCard.querySelector(".member-profile-tags-slot");
   if (bioSlot) bioSlot.innerHTML = renderMemberBioHtml(profile);
   if (linksSlot) linksSlot.innerHTML = renderSocialLinksHtml(slug, member, profile);
+  if (tagsSlot) tagsSlot.innerHTML = renderMemberTagsHtml(profile);
 }
 
 function formatMemberEventDates(dates) {
@@ -2481,6 +2504,7 @@ function renderMemberSpotlightContent(slug) {
           </div>
           <div class="member-profile-bio-slot">${renderMemberBioHtml(cachedProfile)}</div>
           <div class="member-profile-links-slot">${renderSocialLinksHtml(slug, member, cachedProfile)}</div>
+          <div class="member-profile-tags-slot">${renderMemberTagsHtml(cachedProfile)}</div>
         </div>
       </div>
       ${upcomingStripHtml}

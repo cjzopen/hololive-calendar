@@ -4272,6 +4272,51 @@ html[data-theme="penlight"]:is([data-fun-day="tanabata"], [data-fun-day="oshi"])
   margin-top: .85rem;
 }
 
+.member-profile-tags-slot:not(:empty) {
+  margin-top: .7rem;
+}
+
+.member-hashtag-list {
+  display: flex;
+  align-items: center;
+  gap: .4rem;
+  flex-wrap: wrap;
+}
+
+.member-hashtag-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: .35rem;
+  padding: .24rem .68rem .24rem .3rem;
+  border-radius: var(--radius-full);
+  font-size: .76rem;
+  font-weight: 700;
+  text-decoration: none;
+  background-color: var(--surface-card);
+  color: var(--color-text);
+  border: 1.5px solid color-mix(in srgb, var(--member-color, var(--color-sub)) 38%, var(--color-line));
+  transition: transform .2s var(--ease-pop), background-color .2s ease, border-color .2s ease;
+
+  &:hover {
+    transform: translateY(-1px);
+    background-color: color-mix(in srgb, var(--member-color, var(--color-sub)) 14%, var(--surface-card));
+    border-color: var(--member-color, var(--color-sub));
+  }
+}
+
+.member-hashtag-label {
+  padding: .1rem .45rem;
+  border-radius: var(--radius-full);
+  font-size: .68rem;
+  font-weight: 800;
+  background-color: color-mix(in srgb, var(--member-color, var(--color-sub)) 22%, var(--surface-card));
+  color: var(--color-black);
+}
+
+.member-hashtag-value {
+  color: var(--color-black);
+}
+
 .member-social-links {
   display: flex;
   align-items: center;
@@ -4318,6 +4363,7 @@ html[data-theme="penlight"]:is([data-fun-day="tanabata"], [data-fun-day="oshi"])
   &.is-instagram { --sns-color: #E1306C; }
   &.is-facebook  { --sns-color: #1877F2; }
   &.is-bilibili  { --sns-color: #00A1D6; }
+  &.is-pixiv     { --sns-color: #0096FA; }
 }
 
 .btn-event-official {
@@ -4476,7 +4522,8 @@ html[data-theme="penlight"]:is([data-fun-day="tanabata"], [data-fun-day="oshi"])
   }
 
   .member-hero-heading-row,
-  .member-social-links {
+  .member-social-links,
+  .member-hashtag-list {
     justify-content: center;
   }
 
