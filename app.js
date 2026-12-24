@@ -2247,6 +2247,8 @@ const SOCIAL_PLATFORM_META = {
   facebook:    { label: "Facebook",       icon: "globe",         cls: "is-facebook" },
   bilibili:    { label: "Bilibili",       icon: "globe",         cls: "is-bilibili" },
   pixiv:       { label: "pixiv",          icon: "external-link", cls: "is-pixiv" },
+  official:    { label: "Official",       icon: "globe",         cls: "is-official" },
+  fc:          { label: "Fan Club",       icon: "star",          cls: "is-fc" },
   marshmallow: { label: "マシュマロ",      icon: "external-link", cls: "is-other" }
 };
 
@@ -2278,7 +2280,7 @@ function renderSocialLinksHtml(slug, member, profile) {
     });
   }
   const links = profile?.links || {};
-  for (const key of ["twitter", "twitch", "tiktok", "instagram", "facebook", "bilibili", "pixiv", "marshmallow"]) {
+  for (const key of ["twitter", "twitch", "tiktok", "instagram", "facebook", "bilibili", "pixiv", "official", "fc", "marshmallow"]) {
     items.push(...normalizeLinkEntries(links[key], key));
   }
   if (items.length === 0) return "";

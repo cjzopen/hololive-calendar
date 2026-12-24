@@ -2,7 +2,9 @@
   "sora": {
     "bio": "「そらとものみんなー！元気ー？ときのそらです！」\n2017年9月7日より活動を開始、ホロライブプロダクション初のバーチャルアイドル。歌とホラーゲームが大好きで、活動当初からの夢は「横浜アリーナでライブをすること」。\n2019年3月にビクターエンタテインメントからメジャーデビュー。一人前のアイドルを目指すために、女優としてTVドラマ『四月一日さん家の』に出演したり、ラジオ『そらあおと！』ではMCを務めるなど、\n様々なジャンルでアクティブに活動中。2019年10月6日にはときのそら初の単独ライブ「Dream!」を開催、自身の夢に一歩近づいた。",
     "links": {
-      "twitter": "https://x.com/tokino_sora"
+      "twitter": "https://x.com/tokino_sora",
+      "fc": "https://tokinosora-fc.com/",
+      "tiktok": "https://www.tiktok.com/@tiktokinosora"
     },
     "tags": [
       {
@@ -26,7 +28,13 @@
   "roboco": {
     "bio": "「はろーぼー！ロボ子だよー」\nはろ～ぼ～！！高性能といえばこのボク！ホロライブ所属のロボットVTuberロボ子だよ～！ 記憶を失ってとある荒野に現れたロボット。\n自称【高性能】だが、噂では【ポンコツ】が正しいのではといわれている模様…ｗ 人間らしい感情をもった歌声が特徴でゲームも大好きな女の子！\n本当にロボットなのだろうか…？あ、腕が外れたみたいだ。",
     "links": {
-      "twitter": "https://x.com/robocosan"
+      "twitter": [
+        "https://x.com/robocosan",
+        "https://x.com/maybe_robochan"
+      ],
+      "twitch": "https://www.twitch.tv/robocosan_hololive",
+      "pixiv": "https://www.pixiv.net/users/31988712",
+      "tiktok": "https://www.tiktok.com/@robocosan"
     },
     "tags": [
       {
@@ -103,7 +111,10 @@
         "https://x.com/suisei_hosimati",
         "https://x.com/suisei_submati"
       ],
-      "instagram": "https://www.instagram.com/hoshimachisuisei_official"
+      "instagram": "https://www.instagram.com/hoshimachisuisei_official",
+      "official": "https://hoshimachi-suisei.jp/",
+      "fc": "https://hoshimachi-suisei-fc.jp/",
+      "tiktok": "https://www.tiktok.com/@suisei_hosimati_hololive"
     },
     "tags": [
       {
@@ -164,7 +175,12 @@
   "aki": {
     "bio": "「アローナ！癒し系ハーフエルフお姉さん、アキロゼと一緒に乾杯しよ？」\n異世界から来たハーフエルフ。好奇心旺盛であり、色々なことに積極的に手を出していく。彼女のトレードマークであるツインテールは不思議な力で浮いている。",
     "links": {
-      "twitter": "https://x.com/akirosenthal"
+      "twitter": [
+        "https://x.com/akirosenthal",
+        "https://x.com/akirose_sub"
+      ],
+      "twitch": "https://www.twitch.tv/akirosenthal_hololive",
+      "tiktok": "https://www.tiktok.com/@akirosenthal_hololive"
     },
     "tags": [
       {
@@ -184,7 +200,11 @@
   "mel": {
     "bio": "「こんかぷ～！魔界の天才ヴァンパイア、夜空メルです！」\n魔界からやってきたバンパイアの女の子。バンパイアなのに血は苦手で、アセロラジュースが大好き。",
     "links": {
-      "twitter": "https://x.com/yozoramel"
+      "twitter": [
+        "https://x.com/yozoramel",
+        "https://x.com/mel_kapu"
+      ],
+      "tiktok": "https://www.tiktok.com/@yozoramel_hololive"
     },
     "tags": [
       {
@@ -204,7 +224,12 @@
   "fubuki": {
     "bio": "「こんこんきーつね！白上フブキです！」\n白髪ケモミミなオタク狐。人と話すことが好きで構ってもらえると喜ぶ。\n毎日楽しく過ごしながらトップオタクアイドルを目指している。",
     "links": {
-      "twitter": "https://x.com/shirakamifubuki"
+      "twitter": [
+        "https://x.com/shirakamifubuki",
+        "https://x.com/fubuchandayo"
+      ],
+      "tiktok": "https://www.tiktok.com/@fbkfoxhololive",
+      "twitch": "https://www.twitch.tv/shirakamifubuki_holo"
     },
     "tags": [
       {
@@ -227,7 +252,9 @@
       "twitter": [
         "https://x.com/natsuiromatsuri",
         "https://x.com/7216_2nd"
-      ]
+      ],
+      "twitch": "https://www.twitch.tv/natsuiromatsuri_hololive",
+      "tiktok": "https://www.tiktok.com/@natsuiromatsuri0"
     },
     "tags": [
       {
@@ -247,7 +274,13 @@
   "haato": {
     "bio": "「ワールドワイドな旅するアイドル、赤井はあとです！」\n日本を代表するアイドルになるのが夢！\nその為に、日本を知り尽くすべく全国を旅している。\nオーストラリア留学をしていたので英語が得意。\nやってみたい事は全部やる！がモットー。\n喫茶店巡りと読書が趣味。\n温泉やお風呂に入るのが大好き！\nオカルトや怪談話は好きだが、ホラーゲームは苦手。",
     "links": {
-      "twitter": "https://x.com/akaihaato"
+      "twitter": [
+        "https://x.com/akaihaato",
+        "https://x.com/akaihaatosub",
+        "https://x.com/HAACHAMAsub"
+      ],
+      "tiktok": "https://www.tiktok.com/@akaihaato_hololivepro",
+      "twitch": "https://www.twitch.tv/akaihaato_hololive"
     },
     "tags": [
       {
@@ -271,7 +304,9 @@
   "aqua": {
     "bio": "「皆さんどうもこんあくあー！湊あくあです！」\nマリンメイド服のバーチャルメイド。本人は頑張っているがおっちょこちょいでドジっ子。",
     "links": {
-      "twitter": "https://x.com/minatoaqua"
+      "twitter": "https://x.com/minatoaqua",
+      "tiktok": "https://www.tiktok.com/@minatoaqua_hololive",
+      "twitch": "https://www.twitch.tv/minatoaquach_hololive"
     },
     "tags": [
       {
@@ -291,8 +326,12 @@
   "shion": {
     "bio": "「こんしお～、紫咲シオンだよ」\n魔界学校に出没する子供…ではなく本人曰く大人（らしい）。自称名門の出身で黒魔術を得意としている（らしい）\nあまり「こんしお」とは言わない。",
     "links": {
-      "twitter": "https://x.com/murasakishionch",
-      "twitch": "https://www.twitch.tv/murasakishionch_hololive"
+      "twitter": [
+        "https://x.com/murasakishionch",
+        "https://x.com/shionchan_o"
+      ],
+      "twitch": "https://www.twitch.tv/murasakishionch_hololive",
+      "tiktok": "https://www.tiktok.com/@murasakishion_hololive"
     },
     "tags": [
       {
@@ -312,7 +351,12 @@
   "ayame": {
     "bio": "「人間様たちこんなきりー！やほ～～！」\n魔界学校所属の和装鬼娘。いたずら好きで、よく鬼火を飛ばして他人をからかって遊んでいる。こう見えて実は生徒会長。",
     "links": {
-      "twitter": "https://x.com/nakiriayame"
+      "twitter": [
+        "https://x.com/nakiriayame",
+        "https://x.com/YODAYOsub"
+      ],
+      "twitch": "https://www.twitch.tv/nakiriayame_hololive",
+      "tiktok": "https://www.tiktok.com/@nakiriayame"
     },
     "tags": [
       {
@@ -353,7 +397,9 @@
   "subaru": {
     "bio": "「ちわーす！ホロライブ2期生大空スバルっス！！」\n総合格闘技部とe-sports部のマネージャーをしている。男勝りな性格で、誰とも分け隔てなく接する、明るく元気で活発な子。ゲームは絶賛練習中。\n今日も元気にマネージャー！！！！！！！！！！！",
     "links": {
-      "twitter": "https://x.com/oozorasubaru"
+      "twitter": "https://x.com/oozorasubaru",
+      "instagram": "https://www.instagram.com/oozorasubaru",
+      "tiktok": "https://www.tiktok.com/@oozora_subaru_hololive"
     },
     "tags": [
       {
@@ -377,7 +423,10 @@
   "mio": {
     "bio": "「こんばんみぉーん！大神ミオだよ～！」\nどこからともなく現れた黒髪のケモミミ少女。神社によく出没するらしい。ゲームが大好き。",
     "links": {
-      "twitter": "https://x.com/ookamimio"
+      "twitter": [
+        "https://x.com/ookamimio",
+        "https://x.com/ookamimio_sab"
+      ]
     },
     "tags": [
       {
@@ -506,7 +555,12 @@
   "flare": {
     "bio": "「こんぬいー！ホロライブ3期生の不知火フレアだよ！」\n人間とエルフのハーフエルフだよ！ 普段は適当～に楽しくやってるよ！君の力になりたいから困った時はいつでも頼ってね！ 情に厚く涙もろい、褒められると嬉しいけど照れちゃうじゃん！へへへ！よろしくね！",
     "links": {
-      "twitter": "https://x.com/shiranuiflare"
+      "twitter": [
+        "https://x.com/shiranuiflare",
+        "https://x.com/fuu_tan_sub"
+      ],
+      "tiktok": "https://www.tiktok.com/@shiranuiflare_hololive",
+      "twitch": "https://www.twitch.tv/shiranuiflare_hololive"
     },
     "tags": [
       {
@@ -526,8 +580,12 @@
   "noel": {
     "bio": "「こんまっする～！鉄の胃袋大魔神！白銀聖騎士団の団長、白銀ノエルです！」\nおっとりしているが、なんでも筋力でどうにかする物騒な面を持つ ゆるふわ脳筋女騎士。強さに憧れるあまり、つよつよな人達が集まるVTuber界に武者修行にきた。",
     "links": {
-      "twitter": "https://x.com/shiroganenoel",
-      "marshmallow": "https://marshmallow-qa.com/shiroganenoel"
+      "twitter": [
+        "https://x.com/shiroganenoel",
+        "https://x.com/danchou_sub"
+      ],
+      "marshmallow": "https://marshmallow-qa.com/shiroganenoel",
+      "twitch": "https://www.twitch.tv/shiroganenoel_hololive"
     },
     "tags": [
       {
@@ -593,8 +651,12 @@
   "kanata": {
     "bio": "「へい！みんなこんかなた～！」\n天界学園に通う天使。親しい人の前では元気だが、人が増えるほど静かになる陰キャ。休日は家に引きこもる。 いつか、さいたまスーパーアリーナでLIVEを開催することを目標に活動している。",
     "links": {
-      "twitter": "https://x.com/amanekanatach",
-      "tiktok": "https://www.tiktok.com/@amanekanata_hololive"
+      "twitter": [
+        "https://x.com/amanekanatach",
+        "https://x.com/subtasochan"
+      ],
+      "tiktok": "https://www.tiktok.com/@amanekanata_hololive",
+      "twitch": "https://www.twitch.tv/amanekanata_hololive"
     },
     "tags": [
       {
@@ -618,7 +680,9 @@
   "watame": {
     "bio": "「こんばんドドド～！」「わためは悪くないよねぇ？」\n歌が好きで歌動画をあげたり、毎週「わためぇ Night Fever!!」という歌枠を続けたりしていく内に、いつか武道館に立ちたいという目標が生まれた。 わための十八番「つのまきじゃんけん」も要チェックだ！",
     "links": {
-      "twitter": "https://x.com/tsunomakiwatame"
+      "twitter": "https://x.com/tsunomakiwatame",
+      "tiktok": "https://www.tiktok.com/@tsunomakiwatame_hololive",
+      "twitch": "https://www.twitch.tv/tsunomakiwatame_hololive"
     },
     "tags": [
       {
@@ -638,7 +702,12 @@
   "towa": {
     "bio": "「こんやっぴー！ホロライブ4期生の常闇トワ様です！」\n一人前の悪魔になる為の社会勉強として人間界にやってきた小悪魔。本来勉強をしなきゃいけないところ、ゲームに出会ってしまい、夢中になる。配信という人間達とのコミュニケーションツールを見つけそこで勉強を試みる。",
     "links": {
-      "twitter": "https://x.com/tokoyamitowa"
+      "twitter": [
+        "https://x.com/tokoyamitowa",
+        "https://x.com/108_towasama"
+      ],
+      "twitch": "https://www.twitch.tv/tokoyamitowa_holo",
+      "tiktok": "https://www.tiktok.com/@tokoyamitowa_hololivejp"
     },
     "tags": [
       {
@@ -666,7 +735,12 @@
   "luna": {
     "bio": "「みんな～、おりゅ～？」\nお菓子の国のお姫様。\n甘えんぼで人懐っこいがわがままを言ってたびたび執事に怒られている。\n月のアクセは、異世界の国のマークらしい？",
     "links": {
-      "twitter": "https://x.com/himemoriluna"
+      "twitter": [
+        "https://x.com/himemoriluna",
+        "https://x.com/lunatan_nanora"
+      ],
+      "tiktok": "https://www.tiktok.com/@himemoriluna_hololive",
+      "twitch": "https://www.twitch.tv/himemoriluna_hololive"
     },
     "tags": [
       {
@@ -690,7 +764,13 @@
   "lamy": {
     "bio": "「おはらみです、こんらみです」\nホロライブ5期生、雪花ラミィ。人里離れた白銀の大地に住む、雪の一族の令嬢。\nホロライブの笑顔や彩りあふれる配信に心を打たれ、お供のだいふくと共に家を飛び出した。\n真面目だが世間知らずで抜けたところがある。",
     "links": {
-      "twitter": "https://x.com/yukihanalamy"
+      "twitter": [
+        "https://x.com/yukihanalamy",
+        "https://x.com/YukihanaWamy"
+      ],
+      "instagram": "https://www.instagram.com/yukihanalamy_hololive",
+      "twitch": "https://www.twitch.tv/yukihanalamy_hololive",
+      "tiktok": "https://www.tiktok.com/@yukihanalamy_hololivejp"
     },
     "tags": [
       {
@@ -737,8 +817,12 @@
   "botan": {
     "bio": "「ららーいおん♪」「ほならな～」\n見た目とは裏腹にぐうたらした性格のホワイトライオン。\n基本めんどくさがり屋だが、一度決めた事はやり通す誠実な一面もある。\n好きな言葉は「採算度外視」。ギャングタウンちほー出身、ゲームプレイはわりと効率厨。強力な回復アイテムは最後まで残すタイプ。",
     "links": {
-      "twitter": "https://x.com/shishirobotan",
-      "tiktok": "https://www.tiktok.com/@shishirobotan_hololive"
+      "twitter": [
+        "https://x.com/shishirobotan",
+        "https://x.com/446_bo"
+      ],
+      "tiktok": "https://www.tiktok.com/@shishirobotan_hololive",
+      "twitch": "https://www.twitch.tv/shishirobotan_hololive"
     },
     "tags": [
       {
@@ -774,7 +858,10 @@
   "polka": {
     "bio": "「ポルカおるか？おるよ～！」\nVTuber界の座長となるべくホロライブに降り立ったサーカス団の団員。\n曲芸で人を楽しませるのが好きで、やるとなればやるっきゃない！の精神の持ち主。\n時々出るボロは、持ち前の愛嬌でごまかす。",
     "links": {
-      "twitter": "https://x.com/omarupolka"
+      "twitter": [
+        "https://x.com/omarupolka",
+        "https://x.com/polkasub"
+      ]
     },
     "tags": [
       {
@@ -797,7 +884,9 @@
       "twitter": [
         "https://x.com/LaplusDarknesss",
         "https://x.com/wagahaida_L"
-      ]
+      ],
+      "twitch": "https://www.twitch.tv/laplusdarknesss_hololive",
+      "tiktok": "https://www.tiktok.com/@laplusdarknesss_hololive"
     },
     "tags": [
       {
@@ -817,7 +906,13 @@
   "lui": {
     "bio": "「皆さんまったかね～！？」\n【秘密結社holoX】の女幹部。\n総帥にできない交渉を担当しており、実質「組織の司令塔」。一見クールに見えるが仲間思いで面倒見が良いお姉さん。\nしかし、大事な所でミスをするポンコツ。",
     "links": {
-      "twitter": "https://x.com/takanelui"
+      "twitter": [
+        "https://x.com/takanelui",
+        "https://x.com/sub_luilui"
+      ],
+      "instagram": "https://www.instagram.com/takaneluilui",
+      "tiktok": "https://www.tiktok.com/@takanelui_hololive",
+      "twitch": "https://www.twitch.tv/takanelui_hololive"
     },
     "tags": [
       {
@@ -884,7 +979,9 @@
   "iroha": {
     "bio": "「holoXの用心棒、侍の風真いろはでござる」\n【秘密結社holoX】の用心棒。\n山奥の田舎で生活していたが、外の世界に憧れてお供と共に面白い事を求めて武者修行の旅を始めた。\n今は日銭を稼ぎながら【秘密結社holoX】の用心棒として雇われている。",
     "links": {
-      "twitter": "https://x.com/kazamairohach"
+      "twitter": "https://x.com/kazamairohach",
+      "tiktok": "https://www.tiktok.com/@kazamairoha_hololive",
+      "twitch": "https://www.twitch.tv/kazamairoha_holo"
     },
     "tags": [
       {
@@ -909,7 +1006,9 @@
     "bio": "「こんちわ、みなさ～ん！ぷるぷる～がんばり～リス！」\n魔法の森からやってきたリスの女の子。\n人間の世界で迷子になっていたが、とある事情があって優しいお姉さんの家に住むことになる。\nその恩返しをするためVTuberになることにした。\n振る舞いはリスそのもの。人見知りだが、いたずらが好きで視聴者をからかったりする。笑い声も特徴的。",
     "links": {
       "twitter": "https://x.com/ayunda_risu",
-      "instagram": "https://www.instagram.com/ayunda_risu"
+      "instagram": "https://www.instagram.com/ayunda_risu",
+      "tiktok": "https://www.tiktok.com/@ayundarisuch",
+      "facebook": "https://www.facebook.com/ayundarisuholoID"
     },
     "tags": [
       {
@@ -942,7 +1041,10 @@
     "bio": "「ムーン ムーン ムーナだよ！」\n満月のように明るく、銀河のように美しい！hololive AREA15のムーナ・ホシノヴァだよ！\nモデル兼アイドルの大学生。バーチャル世界に興味を持ち、VTuberになった。落ち着いているように見えるが実はホラーが苦手。\nムーナの配信に、稀に別人格「ホシノヴァ」が現れ、お姉さんボイスを披露する。ムーナの配信から目を離すな！",
     "links": {
       "twitter": "https://x.com/moonahoshinova",
-      "instagram": "https://www.instagram.com/moonahoshinova"
+      "instagram": "https://www.instagram.com/moonahoshinova",
+      "tiktok": "https://www.tiktok.com/@moonahoshinova_holoid",
+      "twitch": "https://www.twitch.tv/moonahoshinova",
+      "facebook": "https://www.facebook.com/moonahoshinovaholoID"
     },
     "tags": [
       {
@@ -983,7 +1085,10 @@
     "bio": "「IOFORIA~! OBISA!」「スラマッパギ！あなたの愛しの宇宙人、hololive AREA15のイオフィだよ！」\n絵を描くのが大好きで、家出して地球に来た宇宙人のお姫様。\n地球の文化が好きすぎて、地球の大学のビジュアル・コミュニケーション・デザイン学科に入学した。\nたまに視聴者をからかったり、ママになってあげたりする。時々ガチャで我を忘れる。",
     "links": {
       "twitter": "https://x.com/airaniiofifteen",
-      "instagram": "https://www.instagram.com/airani_iofifteen"
+      "instagram": "https://www.instagram.com/airani_iofifteen",
+      "tiktok": "https://www.tiktok.com/@airani_iofifteen",
+      "pixiv": "https://www.pixiv.net/users/63521953",
+      "facebook": "https://www.facebook.com/airaniiofifteenholoID"
     },
     "tags": [
       {
@@ -1012,7 +1117,10 @@
     "bio": "「ゾンばんは！スーパかわいいゾンビアイドル、クククククレイジー・オリーです！！」\nお墓から出てきたゾンビ女子高生。\n生前の記憶を頼りに家に帰ったが知らないラーメン屋になっていた。\n彼女はラーメン屋になってしまった家を取り戻すために、VTuberになることを決めた。\n大声を出しがちなので、配信を見る時は音量を下げてください。",
     "links": {
       "twitter": "https://x.com/kureijiollie",
-      "instagram": "https://www.instagram.com/kureijiollie"
+      "instagram": "https://www.instagram.com/kureijiollie",
+      "twitch": "https://www.twitch.tv/kureijiollie",
+      "tiktok": "https://www.tiktok.com/@oll13k",
+      "facebook": "https://www.facebook.com/kureijiollie"
     },
     "tags": [
       {
@@ -1038,6 +1146,7 @@
     "links": {
       "twitter": "https://x.com/anyamelfissa",
       "instagram": "https://www.instagram.com/anyamelfissa",
+      "tiktok": "https://www.tiktok.com/@anya__melfissa",
       "facebook": "https://www.facebook.com/anyamelfissa"
     },
     "tags": [
@@ -1060,6 +1169,7 @@
     "links": {
       "twitter": "https://x.com/pavoliareine",
       "instagram": "https://www.instagram.com/pavoliareine",
+      "tiktok": "https://www.tiktok.com/@pavoliareine_holoid",
       "facebook": "https://www.facebook.com/pavoliareine"
     },
     "tags": [
@@ -1183,7 +1293,20 @@
   "calli": {
     "bio": "「Dead Beats、聞いてくれ！君のMoriの、君のための頑張りを！」\nグリム・リーパーの第一弟子。医療が発達している現代においては、死神として活躍する場面がなく、その代わりにVTuber活動で他人のソウルを収穫するつもりらしい。尊死している人のソウルも彼女の元へ行く模様。\n結局のところ、発言内容や声のイメージと違って、彼女は実は面倒見がよく、優しい心の持ち主である。",
     "links": {
-      "twitter": "https://x.com/moricalliope"
+      "twitter": [
+        "https://x.com/moricalliope",
+        {
+          "url": "https://x.com/moricalliope_jp",
+          "label": "Twitter (JP/サブ)"
+        },
+        {
+          "url": "https://x.com/calliope_info",
+          "label": "Twitter (Info)"
+        }
+      ],
+      "tiktok": "https://www.tiktok.com/@moricalliope_hololiveen",
+      "instagram": "https://www.instagram.com/moricalliope_official",
+      "twitch": "https://www.twitch.tv/moricalliope_hololiveen"
     },
     "tags": [
       {
@@ -1203,7 +1326,8 @@
   "kiara": {
     "bio": "「キッケリキー！！！KFPへようこそ！お食事ですか？それともご求職です？」\nファストフードチェーンの店主になりたいアイドル。不死鳥であり、ニワトリや七面鳥ではない。（重要）\n彼女は命を削りながらすごく頑張って働いている、どうせ死んでも灰から蘇られるから。",
     "links": {
-      "twitter": "https://x.com/takanashikiara"
+      "twitter": "https://x.com/takanashikiara",
+      "twitch": "https://www.twitch.tv/kiara"
     },
     "tags": [
       {
@@ -1243,7 +1367,9 @@
   "gura": {
     "bio": "「ドーモ！！サメデス！！今日はもうサメのこと、考えた？」\n「海底つまらんすぎてワロタ」って言いながら地上にやってきたアトランティスの末裔。\n彼女がお気に入りで着ている服は（サメの被りモノも含めて）日本で買った。本人曰く暇な時は海洋生物と会話するのが好き。",
     "links": {
-      "twitter": "https://x.com/gawrgura"
+      "twitter": "https://x.com/gawrgura",
+      "twitch": "https://www.twitch.tv/gawrgura",
+      "tiktok": "https://www.tiktok.com/@gawrgura_holoen"
     },
     "tags": [
       {
@@ -1263,7 +1389,9 @@
   "amelia": {
     "bio": "「テステス、こんにちは～ アメリア・ワトソンです！最高の探偵にお任せあれ！」\nネットで喋るキツネとか魔法リスとか超人ワンコとか、色々ホロライブにまつわる変な噂を耳にし、気になって調査に出向いたところ、彼女自身もアイドルになりたくなった。\n暇つぶしに反射神経を鍛えられるFPSやパズルゲーなどを好んでやっている。「初歩的なことなんでしょう？」",
     "links": {
-      "twitter": "https://x.com/watsonameliaEN"
+      "twitter": "https://x.com/watsonameliaEN",
+      "twitch": "https://www.twitch.tv/watsonamelia_hololiveen",
+      "tiktok": "https://www.tiktok.com/@watsonamelia_holoen"
     },
     "tags": [
       {
@@ -1307,7 +1435,8 @@
   "kronii": {
     "bio": "「クロにちは～！\"完全無欠\"、またの名を、オーロ・クロニーです！」\n時間とは揺るぎない正確なものであり、その典獄――監視者である彼女もまたクールで完璧な存在だ。\n時折、人知の及ばない判断や運気を見せつける様はその証明だろう。\nしかし、荒唐無稽な展開の前では『時間の典獄』である彼女の時間すら止まってしまうこともある。",
     "links": {
-      "twitter": "https://x.com/ourokronii"
+      "twitter": "https://x.com/ourokronii",
+      "tiktok": "https://www.tiktok.com/@ourokronii_holoen"
     },
     "tags": [
       {
@@ -1327,7 +1456,11 @@
   "bae": {
     "bio": "「WAZZUP!! 皆の世界的ネズミアイドル——ハコス・ベールズです！」\n『カオス』『混沌』、そのものであり前触れでもある可愛い可愛い一匹のネズミ。\n人々を楽しませるパフォーマーとして、常に次の舞台を探し回ってる。\n自らのカオスに振り回されてしまうことがあるのもまた一興。",
     "links": {
-      "twitter": "https://x.com/hakosbaelz"
+      "twitter": [
+        "https://x.com/hakosbaelz",
+        "https://x.com/iamhakosbaelz"
+      ],
+      "tiktok": "https://www.tiktok.com/@hakosbaelz_holoen"
     },
     "tags": [
       {
@@ -1420,7 +1553,8 @@
     "bio": "「それって素敵な物語だと思わない？」\n知識欲に突き動かされる『収集家』。\n気に入った物語や大切な思い出を栞に変え、保管している。\n不幸にも収集した物語の中に人類の触れてはならないものが含まれていたため、投獄されていた。しかし、その経験すらも彼女にとっては魅力的な物語の一つなのかもしれない。これからの物語を知るため、脱獄を計画、実行してみせた。",
     "links": {
       "tiktok": "https://www.tiktok.com/@shiorinovella",
-      "twitter": "https://x.com/shiorinovella"
+      "twitter": "https://x.com/shiorinovella",
+      "twitch": "https://www.twitch.tv/shiorinovella"
     },
     "tags": [
       {
@@ -1452,7 +1586,9 @@
   "bijou": {
     "bio": "「この輝きが、伝わればいいな」\n人々のあらゆる感情が凝縮された『感情結晶体』。\n美しい感情と汚らわしい感情が年月とともに幾重にも折り重なり、絶世の輝きに昇華されている。\nその古代魔石の輝きを我が物にしようと数多の愚か者が争い合ってしまった歴史から、誰の手にも渡らぬよう、秘密裏に幽閉されていた。\n人々と触れ合い、善の感情に触れるとき、彼女の輝きは一際増すようだ。",
     "links": {
-      "twitter": "https://x.com/kosekibijou"
+      "twitter": "https://x.com/kosekibijou",
+      "tiktok": "https://www.tiktok.com/@kosekibijou",
+      "twitch": "https://www.twitch.tv/kosekibijou"
     },
     "tags": [
       {
@@ -1477,6 +1613,7 @@
     "bio": "「嗚呼、やはり良い響きですね――アイドルソングというものは」\n歌をこよなく愛する『音の魔人』。\nその愛は魔力となって歌に宿り、世界を狂わしかねないものとなった。彼女の歌声を恐れた神々により長らく封じ込められていたが、その間も人々に歌を届けたいという願いは消えることがなかった。\n封印の最中にジャパニーズオタクカルチャーと出会ったことで、今はアイドルソングやペンライトに興味津々。案外、封印生活も悪いことばかりではなかったようだ。",
     "links": {
       "twitter": "https://x.com/nerissa_en",
+      "twitch": "https://www.twitch.tv/nerissaravencroft",
       "instagram": "https://www.instagram.com/nerissa_ravencroft"
     },
     "tags": [
@@ -1497,7 +1634,8 @@
   "fuwawa": {
     "bio": "「ふわふわに包み込んであげようかな～？」\n神々をも困らせる悪戯の末、大監獄『The Cell』に投獄されていた『魔界乃番犬』のまとめ役であり、ふわふわしてる方。\n双子の妹の『モココ』、ペットの『ペロ』を穏やかに見守る立場だが、あくまで相対的なもの。世間からすれば彼女だって、おしゃべりも遊びも大好きなお騒がせ者である。",
     "links": {
-      "twitter": "https://x.com/fuwamoco_en"
+      "twitter": "https://x.com/fuwamoco_en",
+      "twitch": "https://www.twitch.tv/fuwamoco_hololiveen"
     },
     "tags": [
       {
@@ -1533,7 +1671,8 @@
   "mococo": {
     "bio": "「遊びの時間だー！みんな、準備は出来てるよね！」\n神々をも困らせる悪戯の末、大監獄『The Cell』に投獄されていた『魔界乃番犬』の暴れん坊であり、もこもこしてる方。\n元々、おしゃべりや遊びが大好き。獄中でもアニメ、ゲーム三昧の日々を過ごしており、双子の姉の『フワワ』やペットの『ペロ』をよく巻き込もうとしていた。脱獄に参加したのも遊び感覚らしい、との噂もある。",
     "links": {
-      "twitter": "https://x.com/fuwamoco_en"
+      "twitter": "https://x.com/fuwamoco_en",
+      "twitch": "https://www.twitch.tv/fuwamoco_hololiveen"
     },
     "tags": [
       {
@@ -1569,7 +1708,8 @@
   "elizabeth": {
     "bio": "「私の声が君の力になりますように」\n世界のため、人々のため、道を切り開く『緋色の女王』。\n最前線に立って身体を張るだけでなく、その歌声をもって皆の心に寄り添い、感情を奮い立たせる存在。\nときには傷ついてしまうほど自らを強く律する気質に、丁寧さを重んじる地域柄も相まって周囲の人々には甘くなりがち。\n結果、まとめ役としては猛省の日々を過ごしているが、ちょっといいベッドでお昼寝をすればそんな悲しみも癒せるらしい。",
     "links": {
-      "twitter": "https://x.com/ERBloodflame"
+      "twitter": "https://x.com/ERBloodflame",
+      "twitch": "https://www.twitch.tv/elizabethrosebloodflame"
     },
     "tags": [
       {
@@ -1589,7 +1729,8 @@
   "gigi": {
     "bio": "「え？でも面白かったじゃん！怒らないでよ！」\n自由の旗の下で生まれ育った自由奔放な『追跡者』であり、悪戯好きのグレムリン。\n直観的に対象を追いかけることを得意とする一方で、道順を覚えることや計算した上での判断は苦手。\n難しく考えすぎると頭が痛くなる、とよく言い訳を口にしている。\nその性格は日常生活においても変わらず、本能的に楽しいことやバカ騒ぎを好みがち。\n面白そうだからといった理由でトラブルを起こし、周囲の頭痛の種になってしまうことも多い。",
     "links": {
-      "twitter": "https://x.com/gigimurin"
+      "twitter": "https://x.com/gigimurin",
+      "twitch": "https://www.twitch.tv/gigimurin"
     },
     "tags": [
       {
@@ -1609,7 +1750,8 @@
   "cecilia": {
     "bio": "「こんな旋律を思いついたの。聞いてくれる？」\n花と紅茶、そして演奏をたしなむ『古代自動人形』。\n古き時代に作られ、元々は永遠の隷属を尽くすものとして在った。\nしかし、近頃はその責務に対しておざなり気味で、料理はジャガイモがあれば大丈夫と済ませてしまったり、業務よりも趣味に没頭したりする姿が散見されている。\n彼女にとっては出来事すべてが新鮮ゆえに、まるで無邪気な少女のような感情表現を見せることがある。",
     "links": {
-      "twitter": "https://x.com/ceciliaimgreen"
+      "twitter": "https://x.com/ceciliaimgreen",
+      "twitch": "https://www.twitch.tv/cecilia"
     },
     "tags": [
       {
@@ -1634,7 +1776,8 @@
     "bio": "「え、ここ美味しそうじゃん！その情報どこから貰ったの！？」\n『神眼の描き手』と呼ばれる調査力と描写力の持ち主。\n情報収集の手段は多岐にわたり、自らの健脚やコミュ力を使うだけでなく、各種SNSの活用や彼女特有の手段をも有している。\nこれらの情報を元に描かれる標的の似顔絵はまるで直接、見ているかのような上手さと評判。\nしかし、その眼差しは今のところ、地元の新作ピザ情報と極東のポップカルチャーに向けられている。",
     "links": {
       "instagram": "https://www.instagram.com/raorapanthera_hololiveen/?hl=en",
-      "twitter": "https://x.com/raorapanthera"
+      "twitter": "https://x.com/raorapanthera",
+      "twitch": "https://www.twitch.tv/raora"
     },
     "tags": [
       {
@@ -1654,7 +1797,8 @@
   "ao": {
     "bio": "「可愛い女の子かと思った？じゃじゃーん！青くんでした。hololive DEV_IS ReGLOSSのボーイッシュ担当、火威青です！」\n孤独を愛する、と周囲から思われている漫画家。\nクールを装っているが、その内側にはかなりのオタクを隠している。\n自分がどう見られているのかを注意しており、外でちゃんとした格好をしているのもその影響。\n家での様子はなかなか人に伝えられるものではない。",
     "links": {
-      "twitter": "https://x.com/hiodoshiao"
+      "twitter": "https://x.com/hiodoshiao",
+      "tiktok": "https://www.tiktok.com/@hiodoshiao_regloss"
     },
     "tags": [
       {
@@ -1674,7 +1818,8 @@
   "kanade": {
     "bio": "「ドレミファソラシド～！hololive ReGLOSSの音楽家の卵！音乃瀬～奏で～～～す！」\nクレッシェンドな日々を過ごす音楽家の卵。\nどんな時も彼女の側に音楽はある。\n喜怒哀楽が表に出やすく、好きなことのためならどこまでも頑張れるが、苦手なことにはつい眉をひそめてしまう幼さがまだ残っている。\nけれど、美味しいご褒美があれば話は別。",
     "links": {
-      "twitter": "https://x.com/otonosekanade"
+      "twitter": "https://x.com/otonosekanade",
+      "tiktok": "https://www.tiktok.com/@otonosekanade_regloss"
     },
     "tags": [
       {
@@ -1730,7 +1875,8 @@
   "hajime": {
     "bio": "「ぶんぶんぶーん！押忍！hololive ReGLOSSの番長！轟はじめ！」\n宇宙一の番長を目指すなんでも屋。\nなぜ宇宙一なのか、なぜ番長なのかは明らかにされていない。\nじっとしていられないタイプで自分の体を動かすことが好き。\n逆に道具を扱うことは苦手で料理も出来ない。\n相棒の『ばんぺん』から日々、番長たる教えを受けている。",
     "links": {
-      "twitter": "https://x.com/todoroki_hajime"
+      "twitter": "https://x.com/todoroki_hajime",
+      "tiktok": "https://www.tiktok.com/@todorokihajime_regloss"
     },
     "tags": [
       {
@@ -1764,7 +1910,8 @@
   "niko": {
     "bio": "「笑えない時は、ニコたんの名を呼ぶがいいさ！」\nFLOW GLOWのお笑い担当。\n人を笑顔にするためならば、自分の人生すらも捧げられる情熱の持ち主。\nゴリ押しだろうがキャラ崩壊だろうが、最後に笑わせられるのなら万事OK。\n朝と動物に弱く、頭も髪もボケボケのまま、飼い猫のご飯の準備をさせられている。",
     "links": {
-      "twitter": "https://x.com/koganeiniko"
+      "twitter": "https://x.com/koganeiniko",
+      "tiktok": "https://www.tiktok.com/@koganeiniko"
     },
     "tags": [
       {
@@ -1780,7 +1927,8 @@
   "su": {
     "bio": "「しゅぴしゅわー すうの充電たりてる？」\nFLOW GLOWの宣伝担当。\n愛されと褒められを求め、もぐもぐしながら日々SNSで発信中。\nもっと世界は優しくあってよって思ってたら、仲間たちに出会えたので捨てたもんじゃないよね。\nありがと神様、この調子で身長ももうちょっと伸ばしてください。",
     "links": {
-      "twitter": "https://x.com/mizumiya_su"
+      "twitter": "https://x.com/mizumiya_su",
+      "tiktok": "https://www.tiktok.com/@mizumiya_su"
     },
     "tags": [
       {
@@ -1800,7 +1948,8 @@
   "chihaya": {
     "bio": "「ねえ、いっしょに向こう側の景色を見に行かない？」\nFLOW GLOWのDJ兼運転手担当。\n自称300馬力のパワフル運転手でもあり、話も歌もブレーキ知らずのようだ。\nDJとしては駆け出しの身だが、真面目な気質にお兄譲りの好奇心も相まって絶賛成長中。\n今、大切にしているものは愛車に仲間を乗せて走る時間。",
     "links": {
-      "twitter": "https://x.com/rindochihaya"
+      "twitter": "https://x.com/rindochihaya",
+      "tiktok": "https://www.tiktok.com/@rindochihaya"
     },
     "tags": [
       {

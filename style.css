@@ -4364,6 +4364,8 @@ html[data-theme="penlight"]:is([data-fun-day="tanabata"], [data-fun-day="oshi"])
   &.is-facebook  { --sns-color: #1877F2; }
   &.is-bilibili  { --sns-color: #00A1D6; }
   &.is-pixiv     { --sns-color: #0096FA; }
+  &.is-official  { --sns-color: var(--member-color, var(--color-sub)); }
+  &.is-fc        { --sns-color: var(--member-color, var(--color-main)); }
 }
 
 .btn-event-official {
