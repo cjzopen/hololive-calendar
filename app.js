@@ -62,6 +62,7 @@ let selectedDate = getToday();
 let activeView = "home";
 let upcomingFilter = "all";
 let activeMemberFilter = null; // 当選されたメンバーのslug
+let lastMembersListScrollY = 0; // メンバー一覧の直前スクロール位置
 
 const weekdayNames = ["日", "月", "火", "水", "木", "金", "土"];
 
@@ -1005,6 +1006,12 @@ function navigateTo(view, member = null, { replace = false, jumpCalendarToMember
   }
 
   // 離開目前畫面前，把捲動位置與月曆年月存進當前 history state，按上一頁時才能還原
+  if (activeView === "members" && !activeMemberFilter) {
+    lastMembersListScrollY = window.scrollY;
+  }
+  const returningToMembersList = activeView === "members" && Boolean(activeMemberFilter) && nextView === "members" && !nextMember;
+  const targetScrollY = returningToMembersList ? lastMembersListScrollY : 0;
+
   try {
     history.replaceState(createHistoryState(window.scrollY), "", window.location.pathname + window.location.search);
   } catch (e) {}
@@ -1013,14 +1020,14 @@ function navigateTo(view, member = null, { replace = false, jumpCalendarToMember
     jumpToMemberNextEvent(nextMember);
   }
 
-  applyRouteState(nextView, nextMember, { scrollY: 0 });
+  applyRouteState(nextView, nextMember, { scrollY: targetScrollY });
 
   try {
     const nextUrl = buildRouteUrl(nextView, nextMember);
     if (replace) {
-      history.replaceState(createHistoryState(0), "", nextUrl);
+      history.replaceState(createHistoryState(targetScrollY), "", nextUrl);
     } else {
-      history.pushState(createHistoryState(0), "", nextUrl);
+      history.pushState(createHistoryState(targetScrollY), "", nextUrl);
     }
   } catch (e) {}
 }
