@@ -4246,6 +4246,50 @@ html[data-theme="penlight"]:is([data-fun-day="tanabata"], [data-fun-day="oshi"])
 }
 
 /* ====================================================
+   Sidebar Language Switcher (i18n) & English Layout Guards
+   ==================================================== */
+.section-ttl .ttl-jp:empty {
+  display: none;
+}
+
+html[lang="en"] .photo-deco-hanko .hanko-text {
+  font-size: .74rem;
+  letter-spacing: -.01em;
+}
+
+.sidebar-lang-switcher {
+  display: flex;
+  align-items: center;
+  gap: .28rem;
+  padding: .25rem;
+  margin-top: auto;
+  margin-bottom: .75rem;
+  border-radius: var(--radius-full);
+  background-color: var(--surface-pill);
+  border: 1.5px solid var(--color-line);
+
+  .lang-btn {
+    flex: 1 1 0;
+    padding: .34rem .4rem;
+    border-radius: var(--radius-full);
+    font-size: .74rem;
+    font-weight: 800;
+    color: var(--color-gray);
+    background: transparent;
+    transition: background-color .18s ease, color .18s ease, transform .18s var(--ease-pop);
+
+    &:hover {
+      color: var(--color-black);
+    }
+
+    &.active {
+      background-color: var(--oshi-accent, var(--color-main));
+      color: #FFFFFF;
+    }
+  }
+}
+
+/* ====================================================
    Member Bio, Social Links, Event Official Link & Prominent Upcoming Block
    ==================================================== */
 .member-hero-heading-row {
@@ -4254,18 +4298,6 @@ html[data-theme="penlight"]:is([data-fun-day="tanabata"], [data-fun-day="oshi"])
   gap: .85rem;
   flex-wrap: wrap;
   flex-wrap: balance;
-}
-
-.member-profile-bio-slot:not(:empty) {
-  margin-top: .7rem;
-  max-width: 64ch;
-}
-
-.member-hero-bio {
-  font-size: .92rem;
-  line-height: 1.7;
-  color: var(--color-text);
-  white-space: pre-line;
 }
 
 .member-profile-links-slot:not(:empty) {
@@ -4281,6 +4313,20 @@ html[data-theme="penlight"]:is([data-fun-day="tanabata"], [data-fun-day="oshi"])
   align-items: center;
   gap: .4rem;
   flex-wrap: wrap;
+  flex-wrap: balance;
+}
+
+.member-fanname-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: .35rem;
+  padding: .24rem .68rem .24rem .3rem;
+  border-radius: var(--radius-full);
+  font-size: .76rem;
+  font-weight: 700;
+  background-color: color-mix(in srgb, var(--member-color, var(--color-sub)) 8%, var(--surface-card));
+  color: var(--color-text);
+  border: 1.5px dashed color-mix(in srgb, var(--member-color, var(--color-sub)) 42%, var(--color-line));
 }
 
 .member-hashtag-pill {

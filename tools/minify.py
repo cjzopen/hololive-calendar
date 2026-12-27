@@ -212,6 +212,7 @@ except ImportError:
 
 tasks = [
     ("style.css", "style.min.css", minify_css),
+    ("i18n.js", "i18n.min.js", minify_js),
     ("app.js", "app.min.js", minify_js),
     ("share-card.js", "share-card.min.js", minify_js),
     ("icons.js", "icons.min.js", minify_js),

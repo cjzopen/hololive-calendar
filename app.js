@@ -64,7 +64,10 @@ let upcomingFilter = "all";
 let activeMemberFilter = null; // 当選されたメンバーのslug
 let lastMembersListScrollY = 0; // メンバー一覧の直前スクロール位置
 
-const weekdayNames = ["日", "月", "火", "水", "木", "金", "土"];
+const i18nT = (key, params) => (window.HoloI18n ? window.HoloI18n.t(key, params) : key);
+const i18nTag = label => (window.HoloI18n ? window.HoloI18n.tTagLabel(label) : label);
+const i18nSlot = label => (window.HoloI18n ? window.HoloI18n.tSlotLabel(label) : label);
+const getWeekdayNames = () => (window.HoloI18n ? window.HoloI18n.getWeekdays() : ["日", "月", "火", "水", "木", "金", "土"]);
 
 function parseTestDate(value) {
   const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(value || "");
@@ -185,7 +188,7 @@ function renderHeartButtonHtml(character) {
   const isFav = isFavorite(slug);
   return `
     <button type="button" class="heart-btn ${isFav ? "is-active" : ""}" data-member="${slug}"
-            aria-pressed="${isFav}" title="${member.name}を推す！"
+            aria-pressed="${isFav}" title="${escapeHtml(i18nT("heartTitle", { name: member.name }))}"
             onclick="burstMemberOshiMark(event, '${slug}', '${escapeHtml(member.emoji || "💖")}')">
       <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.3-9.2C1.4 8 3.4 4.5 7 4.5c2 0 3.6 1.1 5 2.9 1.4-1.8 3-2.9 5-2.9 3.6 0 5.6 3.5 4.3 6.8-1.8 4.6-9.3 9.2-9.3 9.2z"/></svg>
     </button>
@@ -193,9 +196,9 @@ function renderHeartButtonHtml(character) {
 }
 
 function getTypeLabel(type) {
-  if (type === "birthday") return "誕生日";
-  if (type === "debut") return "デビュー記念日";
-  return "スペシャル";
+  if (type === "birthday") return i18nT("typeBirthday");
+  if (type === "debut") return i18nT("typeDebut");
+  return i18nT("typeSpecial");
 }
 
 // Event Share Registry (delegated click -> share-card.js)
@@ -215,7 +218,7 @@ function renderEventShareBtnHtml(payload, extraClass = "") {
   const id = registerShareEvent(payload);
   return `
     <button type="button" class="icon-share-btn ${extraClass}" data-share-event="${id}"
-            title="この予定をカードでシェア" aria-label="この予定をシェア">
+            title="${escapeHtml(i18nT("shareEventTitle"))}" aria-label="${escapeHtml(i18nT("shareEventAria"))}">
       ${iconHtml("share-2", "is-solo")}
     </button>
   `;
@@ -226,7 +229,7 @@ function renderEventOfficialLinkHtml(url, extraClass = "") {
   return `
     <a class="btn-event-official ${extraClass}" href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer"
        onclick="event.stopPropagation()">
-      <span>公式サイト</span>${iconHtml("external-link", "is-solo")}
+      <span>${escapeHtml(i18nT("officialSite"))}</span>${iconHtml("external-link", "is-solo")}
     </a>
   `;
 }
@@ -517,7 +520,7 @@ function syncPenlightTheme() {
     homePenlightBtn.classList.toggle("u-hidden", !hasFeatured);
     homePenlightBtn.setAttribute("aria-pressed", String(enabled));
     const label = homePenlightBtn.querySelector(".penlight-btn-label");
-    if (label) label.textContent = enabled ? "ペンライト ON" : "ペンライト";
+    if (label) label.textContent = enabled ? i18nT("penlightOn") : i18nT("penlightBtn");
   }
 }
 
@@ -527,7 +530,7 @@ function togglePenlightMode() {
     localStorage.setItem(PENLIGHT_STORAGE_KEY, next ? "on" : "off");
   } catch {}
   syncPenlightTheme();
-  showToast(next ? "✨ ペンライトモード ON" : "☀️ ライトモードに切り替えました");
+  showToast(next ? i18nT("penlightToastOn") : i18nT("penlightToastOff"));
 }
 
 // 監聽全螢幕 fun-days 結束（data-fun-day 移除）後，若符合自動應援燈條件就柔和點亮
@@ -551,6 +554,10 @@ Promise.all([
   setupEventListeners();
   setupDayDialog();
   restoreSavedState();
+  window.HoloI18n?.onChange(() => {
+    rebuildAnniversaryList();
+    renderApp();
+  });
 }).catch(err => {
   console.error("データ読み込み失敗:", err);
 });
@@ -569,13 +576,19 @@ function processFixedEvents(data) {
       fixedEvents[slug] = info;
     }
   }
+  rebuildAnniversaryList();
+}
 
+function rebuildAnniversaryList() {
   anniversaryList = [];
   for (const [slug, info] of [...Object.entries(fixedEvents), ...Object.entries(fixedSubCharacters), ...Object.entries(fixedGroups)]) {
     for (const slot of getAnniversarySlots(info)) {
       if (!slot.date) continue;
+      const localizedLabel = i18nSlot(slot.label);
       anniversaryList.push({
         ...slot,
+        rawLabel: slot.label,
+        label: localizedLabel,
         character: slug,
         parent: info.parent || null,
         name: info.name,
@@ -583,7 +596,9 @@ function processFixedEvents(data) {
         // 團體：多人事件，不放愛心、不和成員個人事件合併
         isGroup: info.type === "group",
         members: info.members || null,
-        event: slot.type === "birthday" && slot.label === "誕生日" ? `${info.name} の誕生日` : `${info.name} ${slot.label}`
+        event: slot.type === "birthday" && slot.label === "誕生日"
+          ? i18nT("birthdayEventTitle", { name: info.name })
+          : i18nT("annivEventTitle", { name: info.name, label: localizedLabel })
       });
     }
   }
@@ -1111,9 +1126,9 @@ function updateSidebarMemberStatus() {
 
   const member = fixedEvents[activeMemberFilter];
   sidebarMemberStatus.innerHTML = `
-    <div class="status-title">現在のフォーカス</div>
+    <div class="status-title">${escapeHtml(i18nT("focusTitle"))}</div>
     <div>${member.emoji ? `${member.emoji} ` : ""}<strong>${member.name}</strong></div>
-    <button type="button" class="btn-clear-member" onclick="clearMemberFocus()">✕ フォーカス解除</button>
+    <button type="button" class="btn-clear-member" onclick="clearMemberFocus()">${escapeHtml(i18nT("focusClear"))}</button>
   `;
 }
 
@@ -1253,7 +1268,7 @@ function renderHomeView() {
   const year = today.getFullYear();
   const month = today.getMonth() + 1;
   const day = today.getDate();
-  const weekday = weekdayNames[today.getDay()];
+  const weekdayLong = window.HoloI18n ? window.HoloI18n.getWeekdayLong(today.getDay()) : `${getWeekdayNames()[today.getDay()]}曜日`;
 
   // Render Hero Date Box
   if (heroDateBox) {
@@ -1261,7 +1276,7 @@ function renderHomeView() {
       <span class="hero-date-today">TODAY</span>
       <div class="hero-date-year">${year}</div>
       <div class="hero-date-number">${month}.${String(day).padStart(2, "0")}</div>
-      <div class="hero-date-day">${weekday}曜日</div>
+      <div class="hero-date-day">${weekdayLong}</div>
     `;
   }
 
@@ -1271,12 +1286,16 @@ function renderHomeView() {
 
   if (todaySummaryLabel) {
     if (featuredEvents.length === 0) {
-      todaySummaryLabel.textContent = "72時間以内の記念日・公式大型イベントはありません";
+      todaySummaryLabel.textContent = i18nT("todayNoneSummary");
     } else if (featuredDiff === 0) {
-      todaySummaryLabel.textContent = `きょうは ${featuredEvents.length} 件のイベントがあります！`;
+      todaySummaryLabel.textContent = i18nT("todayCountSummary", { count: featuredEvents.length });
     } else {
-      const dayWord = featuredDiff === 1 ? "あした" : "あさって";
-      todaySummaryLabel.textContent = `${dayWord}（${formatDisplayDate(featuredEvents[0].dateObj)}）に ${featuredEvents.length} 件のイベントがあります！`;
+      const dayWord = featuredDiff === 1 ? i18nT("tomorrowWord") : i18nT("dayAfterWord");
+      todaySummaryLabel.textContent = i18nT("upcomingFeaturedSummary", {
+        day: dayWord,
+        date: formatDisplayDate(featuredEvents[0].dateObj),
+        count: featuredEvents.length
+      });
     }
   }
 
@@ -1285,10 +1304,10 @@ function renderHomeView() {
       todayEventsContainer.innerHTML = `
         <div class="today-empty-card">
           <div class="empty-icon">${iconHtml("coffee", "is-solo")}</div>
-          <div class="empty-title">きょうの予定はありません</div>
-          <p class="empty-desc">まったり推しの配信を楽しもう！カレンダーからこれからの予定もチェックできます。</p>
+          <div class="empty-title">${escapeHtml(i18nT("todayEmptyTitle"))}</div>
+          <p class="empty-desc">${escapeHtml(i18nT("todayEmptyDesc"))}</p>
           <button type="button" class="btn-go-calendar" onclick="switchView('calendar')">
-            ${iconHtml("calendar-days")}カレンダーを見る
+            ${iconHtml("calendar-days")}${escapeHtml(i18nT("btnGoCalendar"))}
           </button>
         </div>
       `;
@@ -1405,7 +1424,7 @@ function renderStageDecoHtml(types) {
   return [
     hasBirthday ? `<span class="stage-party-hat" aria-hidden="true"><i class="hat-pom"></i></span>` : "",
     hasBirthday ? `<span class="stage-sticker" aria-hidden="true">${iconHtml("cake", "is-solo")}</span>` : "",
-    types.includes("debut") ? `<span class="stage-rosette" aria-hidden="true"><b>祝</b></span>` : "",
+    types.includes("debut") ? `<span class="stage-rosette" aria-hidden="true"><b>${escapeHtml(i18nT("stageRosette"))}</b></span>` : "",
     types.includes("special") ? `<span class="stage-sticker is-sub${hasBirthday ? " _alt" : ""}" aria-hidden="true">${iconHtml("mic-vocal", "is-solo")}</span>` : ""
   ].join("");
 }
@@ -1439,7 +1458,7 @@ function renderStageHtml(items) {
   const types = items.map(i => i.type);
   const slug = item.character;
   const kicker = (stageKickers[item.type] || stageKickers.special)[Math.min(item.diffDays, 2)];
-  const countdown = item.diffDays === 0 ? "本日！" : getCountdownBadge(item.diffDays).label;
+  const countdown = item.diffDays === 0 ? i18nT("stageToday") : getCountdownBadge(item.diffDays).label;
   const collageMembers = getCollageMembers(item);
   // 多人活動：泡泡輪流用不同成員的推しマーク
   const bubbleEmojis = collageMembers
@@ -1457,10 +1476,10 @@ function renderStageHtml(items) {
       <div class="stage-bg" aria-hidden="true"><span class="stage-rays"></span></div>
       ${types.includes("special") ? `<span class="stage-spot _l" aria-hidden="true"></span><span class="stage-spot _r" aria-hidden="true"></span>` : ""}
       <div class="stage-confetti">
-        ${types.includes("birthday") ? ["_l", "_r"].map(pos => `<button type="button" class="stage-popper ${pos}" aria-label="クラッカーを鳴らす" title="クリックでお祝い！" onclick="fireStageConfetti(this.closest('.today-stage'), true)">${iconHtml("party-popper", "is-solo")}</button>`).join("") : ""}
+        ${types.includes("birthday") ? ["_l", "_r"].map(pos => `<button type="button" class="stage-popper ${pos}" aria-label="${escapeHtml(i18nT("stagePopperAria"))}" title="${escapeHtml(i18nT("stageCelebrateTitle"))}" onclick="fireStageConfetti(this.closest('.today-stage'), true)">${iconHtml("party-popper", "is-solo")}</button>`).join("") : ""}
       </div>
 
-      <div class="stage-avatar-wrap" role="button" tabindex="0" title="クリックでお祝い！"
+      <div class="stage-avatar-wrap" role="button" tabindex="0" title="${escapeHtml(i18nT("stageCelebrateTitle"))}"
            onclick="fireStageConfetti(this.closest('.today-stage'), true)"
            onkeydown="if (event.key === 'Enter') fireStageConfetti(this.closest('.today-stage'), true)">
         <span class="stage-ring" aria-hidden="true"></span>
@@ -1516,8 +1535,8 @@ function renderTomorrowTeaserHtml() {
     <aside class="tomorrow-teaser">
       <figure class="teaser-polaroid">
         <span class="teaser-tape" aria-hidden="true"></span>
-        <img class="teaser-gif" src="images/deco/tomorrow-last.webp" alt="あしたが待ちきれない！" width="360" height="360" data-anim-src="images/deco/tomorrow.webp" />
-        <figcaption class="teaser-caption">あしたが待ちきれない〜！</figcaption>
+        <img class="teaser-gif" src="images/deco/tomorrow-last.webp" alt="${escapeHtml(i18nT("teaserAlt"))}" width="360" height="360" data-anim-src="images/deco/tomorrow.webp" />
+        <figcaption class="teaser-caption">${escapeHtml(i18nT("teaserCaption"))}</figcaption>
       </figure>
       <div class="teaser-timer-box">
         <span class="teaser-timer-label">COUNTDOWN</span>
@@ -1562,8 +1581,8 @@ function renderTodayStage(featuredEvents) {
           </div>
           <div class="swiper-pagination"></div>
         </div>
-        <button type="button" class="today-swiper-prev" aria-label="前へ">←</button>
-        <button type="button" class="today-swiper-next" aria-label="次へ">→</button>
+        <button type="button" class="today-swiper-prev" aria-label="${escapeHtml(i18nT("prevSlide"))}">←</button>
+        <button type="button" class="today-swiper-next" aria-label="${escapeHtml(i18nT("nextSlide"))}">→</button>
       </div>
     `
     : stagesHtml[0];
@@ -1734,8 +1753,8 @@ function renderUpcomingSection() {
     upcomingEventsContainer.innerHTML = `
       <div class="today-empty-card" style="grid-column: 1/-1;">
         <div class="empty-icon">${iconHtml("star", "is-solo")}</div>
-        <div class="empty-title">該当する予定はありません</div>
-        <p class="empty-desc">他のフィルターを選択してチェックしてみてください！</p>
+        <div class="empty-title">${escapeHtml(i18nT("upcomingEmptyTitle"))}</div>
+        <p class="empty-desc">${escapeHtml(i18nT("upcomingEmptyDesc"))}</p>
       </div>
     `;
     return;
@@ -1751,22 +1770,25 @@ function renderUpcomingSection() {
   }).join("");
 }
 
-// 印章文字：「あと N 日」在「あと」後換行
 function formatHankoLabel(label) {
-  return label.startsWith("あと") ? label.replace(/^あと\s*/, "あと<br>") : label;
+  if (label === "Tomorrow!") return "Tmrw!";
+  if (label.startsWith("あと")) return label.replace(/^あと\s*/, "あと<br>");
+  if (label.startsWith("還有")) return label.replace(/^還有\s*/, "還有<br>");
+  if (label.startsWith("In ")) return label.replace(/^In\s*/, "In<br>");
+  return label;
 }
 
 function getCountdownBadge(diffDays) {
   if (diffDays === 0) {
-    return { label: "今日！", className: "is-today" };
+    return { label: i18nT("countdownToday"), className: "is-today" };
   } else if (diffDays === 1) {
-    return { label: "明日！", className: "is-tomorrow" };
+    return { label: i18nT("countdownTomorrow"), className: "is-tomorrow" };
   } else if (diffDays === 2) {
-    return { label: "あさって！", className: "is-soon" };
+    return { label: i18nT("countdownDayAfter"), className: "is-soon" };
   } else if (diffDays <= 7) {
-    return { label: `あと ${diffDays} 日`, className: "is-soon" };
+    return { label: i18nT("countdownDays", { days: diffDays }), className: "is-soon" };
   } else {
-    return { label: `あと ${diffDays} 日`, className: "" };
+    return { label: i18nT("countdownDays", { days: diffDays }), className: "" };
   }
 }
 
@@ -1800,7 +1822,7 @@ function formatDateString(date) {
 function formatDisplayDate(date) {
   const m = date.getMonth() + 1;
   const d = date.getDate();
-  const w = weekdayNames[date.getDay()];
+  const w = getWeekdayNames()[date.getDay()];
   return `${m}.${String(d).padStart(2, "0")} (${w})`;
 }
 
@@ -1816,7 +1838,7 @@ function renderCalendarView() {
     .map(cb => cb.value);
 
   if (monthLabel) {
-    monthLabel.textContent = `${year}年 ${month + 1}月`;
+    monthLabel.textContent = window.HoloI18n ? window.HoloI18n.formatYearMonth(year, month) : `${year}年 ${month + 1}月`;
   }
 
   syncMemberSelect();
@@ -1826,7 +1848,7 @@ function renderCalendarView() {
     if (activeMemberFilter && fixedEvents[activeMemberFilter]) {
       calendarMemberFilterBanner.classList.remove("u-hidden");
       const filterMember = fixedEvents[activeMemberFilter];
-      calendarMemberFilterDesc.innerHTML = `${filterMember.emoji ? `${filterMember.emoji} ` : iconHtml("search")}${escapeHtml(filterMember.name)} の予定を表示中`;
+      calendarMemberFilterDesc.innerHTML = `${filterMember.emoji ? `${filterMember.emoji} ` : iconHtml("search")}${escapeHtml(i18nT("calendarFilteringMember", { name: filterMember.name }))}`;
     } else {
       calendarMemberFilterBanner.classList.add("u-hidden");
     }
@@ -1901,7 +1923,7 @@ function renderCalendarView() {
       // 多人活動：「第一人 他N人」
       const multi = getMultiCharacters(ev);
       const name = multi
-        ? `${fixedEvents[multi[0]]?.name ?? multi[0]} 他${multi.length - 1}人`
+        ? i18nT("othersCount", { name: fixedEvents[multi[0]]?.name ?? multi[0], count: multi.length - 1 })
         : (ev.name || ev.event || "");
       chip.innerHTML = `<span class="chip-emoji">${iconHtml(typeIcons[ev.type] || "sparkles", "is-solo")}</span><span class="chip-text">${name}</span>`;
       badgesWrapper.appendChild(chip);
@@ -1910,7 +1932,7 @@ function renderCalendarView() {
     if (filteredEvents.length > 2) {
       const moreChip = document.createElement("div");
       moreChip.className = "more-events-chip";
-      moreChip.textContent = `+${filteredEvents.length - 2} 件`;
+      moreChip.textContent = i18nT("moreItems", { count: filteredEvents.length - 2 });
       badgesWrapper.appendChild(moreChip);
     }
 
@@ -1948,8 +1970,9 @@ function renderSelectedDayPanel(shouldAnimate = false) {
   const y = selectedDate.getFullYear();
   const m = selectedDate.getMonth() + 1;
   const d = selectedDate.getDate();
-  const w = weekdayNames[selectedDate.getDay()];
-  const title = `${y}年${m}月${d}日 (${w})`;
+  const title = window.HoloI18n
+    ? window.HoloI18n.formatFullDate(y, m, d, selectedDate.getDay())
+    : `${y}年${m}月${d}日 (${getWeekdayNames()[selectedDate.getDay()]})`;
 
   let events = getEventsForDate(selectedDate);
   if (activeMemberFilter) {
@@ -1960,7 +1983,7 @@ function renderSelectedDayPanel(shouldAnimate = false) {
     ? `
       <div class="panel-empty-state">
         <div class="empty-tea-icon">${iconHtml("coffee", "is-solo")}</div>
-        <p>この日の予定はありません</p>
+        <p>${escapeHtml(i18nT("dayEmpty"))}</p>
       </div>
     `
     : events.map(renderPanelEventItemHtml).join("");
@@ -2067,7 +2090,7 @@ function getEventsForDate(date) {
     }
     // Leap year 2/29 handling on non-leap years
     if (am === 2 && ad === 29 && m === 2 && d === 28 && !isLeap) {
-      matches.push({ ...item, event: `${item.event} (平年)` });
+      matches.push({ ...item, event: i18nT("nonLeapSuffix", { event: item.event }) });
     }
   }
 
@@ -2164,7 +2187,7 @@ function renderMembersList() {
           ${renderHeartButtonHtml(member.slug)}
         </div>
         <div class="member-card-dates">
-          ${getAnniversarySlots(member).map(slot => `<time datetime="${slot.date}" title="${slot.label}">${iconHtml(slot.icon)}${slot.date || "—"}</time>`).join("")}
+          ${getAnniversarySlots(member).map(slot => `<time datetime="${slot.date}" title="${escapeHtml(i18nSlot(slot.label))}">${iconHtml(slot.icon)}${slot.date || "—"}</time>`).join("")}
         </div>
       </article>
     `;
@@ -2183,13 +2206,13 @@ function getMemberNextCountdown(member, today) {
     }
   }
   if (closestDays === 0) {
-    return { label: closestType === "birthday" ? "誕祭！" : "記念！", className: "is-today" };
+    return { label: closestType === "birthday" ? i18nT("memberCardTodayBirthday") : i18nT("memberCardTodayAnniv"), className: "is-today" };
   } else if (closestDays === 1) {
-    return { label: "明日！", className: "is-tomorrow" };
+    return { label: i18nT("countdownTomorrow"), className: "is-tomorrow" };
   } else if (closestDays <= 7) {
-    return { label: `あと ${closestDays} 日`, className: "is-soon" };
+    return { label: i18nT("countdownDays", { days: closestDays }), className: "is-soon" };
   } else {
-    return { label: `あと ${closestDays} 日`, className: "" };
+    return { label: i18nT("countdownDays", { days: closestDays }), className: "" };
   }
 }
 
@@ -2201,22 +2224,24 @@ function openMemberSpotlight(slug) {
 }
 
 function renderDateCardItemHtml(slot, today, prefixName = "") {
-  let countdownText = "未登録";
+  let countdownText = i18nT("unregistered");
+  const localizedSlot = i18nSlot(slot.label);
   if (slot.date) {
     const occ = getNextOccurrence(slot.date, today);
     if (slot.label === "誕生日") {
       countdownText = occ.diffDays === 0
-        ? `${iconHtml("party-popper")}きょうがお誕生日です！`
-        : `次の誕生日まで あと ${occ.diffDays} 日`;
+        ? `${iconHtml("party-popper")}${escapeHtml(i18nT("birthdayTodayMsg"))}`
+        : escapeHtml(i18nT("birthdayCountdownMsg", { days: occ.diffDays }));
     } else {
-      const years = occ.targetDate.getFullYear() - Number(slot.date.slice(0, 4));
-      const prefix = slot.label.replace("記念日", "");
+      const yearsNum = occ.targetDate.getFullYear() - Number(slot.date.slice(0, 4));
+      const years = window.HoloI18n ? window.HoloI18n.formatOrdinal(yearsNum) : yearsNum;
+      const prefix = localizedSlot.replace(/記念日|紀念日/, "");
       countdownText = occ.diffDays === 0
-        ? `${iconHtml(slot.type === "birthday" ? "party-popper" : "megaphone")}きょうが${prefix} ${years} 周年です！`
-        : `${years} 周年まで あと ${occ.diffDays} 日`;
+        ? `${iconHtml(slot.type === "birthday" ? "party-popper" : "megaphone")}${escapeHtml(i18nT("annivTodayMsg", { prefix, years }))}`
+        : escapeHtml(i18nT("annivCountdownMsg", { years, days: occ.diffDays }));
     }
   }
-  const labelText = prefixName ? `${prefixName} ${slot.label}` : slot.label;
+  const labelText = prefixName ? `${prefixName} ${localizedSlot}` : localizedSlot;
   return `
       <div class="member-date-card">
         <span class="date-card-label">${iconHtml(slot.icon)}${labelText}</span>
@@ -2267,9 +2292,9 @@ function normalizeLinkEntries(raw, platform) {
     .map((entry, idx) => {
       const url = typeof entry === "string" ? entry : entry?.url;
       if (!url || !/^https?:\/\//i.test(url)) return null;
-      let label = typeof entry === "object" && entry?.label ? entry.label : meta.label;
+      let label = typeof entry === "object" && entry?.label ? entry.label : (platform === "marshmallow" ? i18nT("socialMarshmallow") : meta.label);
       if (typeof entry === "string" && list.length > 1) {
-        label = idx === 0 ? meta.label : (idx === 1 ? `${meta.label} (サブ)` : `${meta.label} (${idx + 1})`);
+        label = idx === 0 ? label : (idx === 1 ? i18nT("socialSub", { label }) : `${label} (${idx + 1})`);
       }
       return { url, label, icon: meta.icon, cls: meta.cls };
     })
@@ -2292,7 +2317,7 @@ function renderSocialLinksHtml(slug, member, profile) {
   }
   if (items.length === 0) return "";
   return `
-    <div class="member-social-links" aria-label="SNS・公式リンク">
+    <div class="member-social-links" aria-label="${escapeHtml(i18nT("socialAria"))}">
       ${items.map(item => `
         <a class="social-link-pill ${item.cls}" href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer">
           ${iconHtml(item.icon)}<span>${escapeHtml(item.label)}</span>
@@ -2302,42 +2327,44 @@ function renderSocialLinksHtml(slug, member, profile) {
   `;
 }
 
-function renderMemberBioHtml(profile) {
-  const bio = profile?.bio?.trim();
-  if (!bio) return "";
-  const safeBio = bio
-    .replaceAll("&", "&amp;")
-    .replaceAll("<", "&lt;")
-    .replaceAll(">", "&gt;");
-  return `<p class="member-hero-bio">${safeBio}</p>`;
-}
-
 function renderMemberTagsHtml(profile) {
+  const metaPills = [
+    [i18nT("metaFanName"), profile?.fanName],
+    [i18nT("metaMama"), profile?.mama],
+    [i18nT("metaPapa"), profile?.papa]
+  ];
   const tags = Array.isArray(profile?.tags) ? profile.tags : [];
-  if (tags.length === 0) return "";
-  const items = tags
-    .filter(item => item?.tag)
-    .map(item => {
-      const rawTag = String(item.tag).trim();
-      const hashtag = rawTag.startsWith("#") ? rawTag : `#${rawTag}`;
-      const query = encodeURIComponent(hashtag.slice(1));
-      const label = item.label ? `<span class="member-hashtag-label">${escapeHtml(item.label)}</span>` : "";
-      return `
-        <a class="member-hashtag-pill" href="https://x.com/hashtag/${query}" target="_blank" rel="noopener noreferrer">
-          ${label}<span class="member-hashtag-value">${escapeHtml(hashtag)}</span>
-        </a>
-      `;
-    });
+  const items = [];
+  for (const [label, rawVal] of metaPills) {
+    const val = typeof rawVal === "string" ? rawVal.trim() : "";
+    if (!val) continue;
+    items.push(`
+      <span class="member-fanname-pill">
+        <span class="member-hashtag-label">${escapeHtml(label)}</span><span class="member-hashtag-value">${escapeHtml(val)}</span>
+      </span>
+    `);
+  }
+  for (const item of tags) {
+    if (!item?.tag) continue;
+    const rawTag = String(item.tag).trim();
+    const hashtag = rawTag.startsWith("#") ? rawTag : `#${rawTag}`;
+    const query = encodeURIComponent(hashtag.slice(1));
+    const labelText = item.label ? i18nTag(item.label) : "";
+    const label = labelText ? `<span class="member-hashtag-label">${escapeHtml(labelText)}</span>` : "";
+    items.push(`
+      <a class="member-hashtag-pill" href="https://x.com/hashtag/${query}" target="_blank" rel="noopener noreferrer">
+        ${label}<span class="member-hashtag-value">${escapeHtml(hashtag)}</span>
+      </a>
+    `);
+  }
   if (items.length === 0) return "";
-  return `<div class="member-hashtag-list" aria-label="ハッシュタグ">${items.join("")}</div>`;
+  return `<div class="member-hashtag-list" aria-label="${escapeHtml(i18nT("metaAria"))}">${items.join("")}</div>`;
 }
 
 function applyMemberProfileDetails(slug, member, profile) {
   if (!memberSpotlightCard || memberSpotlightCard.dataset.member !== slug) return;
-  const bioSlot = memberSpotlightCard.querySelector(".member-profile-bio-slot");
   const linksSlot = memberSpotlightCard.querySelector(".member-profile-links-slot");
   const tagsSlot = memberSpotlightCard.querySelector(".member-profile-tags-slot");
-  if (bioSlot) bioSlot.innerHTML = renderMemberBioHtml(profile);
   if (linksSlot) linksSlot.innerHTML = renderSocialLinksHtml(slug, member, profile);
   if (tagsSlot) tagsSlot.innerHTML = renderMemberTagsHtml(profile);
 }
@@ -2365,7 +2392,7 @@ function formatMemberEventDates(dates) {
     return `${first.replaceAll("-", ".")}・${last.slice(5).replaceAll("-", ".")}`;
   }
   const endPart = sameYear ? last.slice(5).replaceAll("-", ".") : last.replaceAll("-", ".");
-  return `${first.replaceAll("-", ".")} – ${endPart}（全${dates.length}日）`;
+  return `${first.replaceAll("-", ".")} – ${endPart}${i18nT("multiDaySuffix", { count: dates.length })}`;
 }
 
 function groupMemberEvents(events, todayStr) {
@@ -2446,7 +2473,7 @@ function renderMemberSpotlightContent(slug) {
     const evChars = Array.isArray(ev.character) ? ev.character : (ev.character ? [ev.character] : [slug]);
     return renderEventShareBtnHtml({
       type: "special",
-      label: "スペシャル",
+      label: i18nT("typeSpecial"),
       character: evChars.length > 1 ? evChars : slug,
       members: evChars,
       name: evChars.map(c => fixedEvents[c]?.name || c).join(" / "),
@@ -2461,7 +2488,7 @@ function renderMemberSpotlightContent(slug) {
       <div class="member-upcoming-strip">
         <div class="upcoming-strip-heading">
           <span class="upcoming-strip-badge">${iconHtml("sparkles")}UPCOMING LIVE / EVENT</span>
-          <span class="upcoming-strip-count">${upcomingEvents.length} 件の開催予定</span>
+          <span class="upcoming-strip-count">${escapeHtml(i18nT("memberUpcomingCount", { count: upcomingEvents.length }))}</span>
         </div>
         <div class="member-upcoming-list">
           ${upcomingEvents.map(ev => {
@@ -2511,7 +2538,6 @@ function renderMemberSpotlightContent(slug) {
             </div>
             ${renderHeartButtonHtml(slug)}
           </div>
-          <div class="member-profile-bio-slot">${renderMemberBioHtml(cachedProfile)}</div>
           <div class="member-profile-links-slot">${renderSocialLinksHtml(slug, member, cachedProfile)}</div>
           <div class="member-profile-tags-slot">${renderMemberTagsHtml(cachedProfile)}</div>
         </div>
@@ -2534,16 +2560,16 @@ function renderMemberSpotlightContent(slug) {
     memberTimelineBlock.classList.toggle("u-hidden", upcomingEvents.length > 0 && pastEvents.length === 0);
   }
   if (memberTimelineTitle) {
-    memberTimelineTitle.textContent = upcomingEvents.length > 0 ? "過去の出演イベント・ライブ" : "出演イベント・ライブ";
+    memberTimelineTitle.textContent = upcomingEvents.length > 0 ? i18nT("memberTimelinePastTitle") : i18nT("memberTimelineTitle");
   }
   if (memberTimelineCount) {
-    memberTimelineCount.textContent = `全 ${pastEvents.length} 件`;
+    memberTimelineCount.textContent = i18nT("memberTimelineCount", { count: pastEvents.length });
   }
 
   if (memberEventsTimeline) {
     if (pastEvents.length === 0) {
       memberEventsTimeline.innerHTML = `
-        <div class="timeline-empty">出演イベントの登録はまだありません。</div>
+        <div class="timeline-empty">${escapeHtml(i18nT("memberTimelineEmpty"))}</div>
       `;
     } else {
       memberEventsTimeline.innerHTML = pastEvents.map(ev => {
@@ -2553,7 +2579,7 @@ function renderMemberSpotlightContent(slug) {
           <time class="event-date-tag" datetime="${ev.dates[0]}"${titleAttr}>${ev.dateLabel}</time>
           <div class="event-title-text">${ev.event}</div>
           <div class="timeline-event-footer">
-            <span class="event-status is-past">終了</span>
+            <span class="event-status is-past">${escapeHtml(i18nT("memberEventPast"))}</span>
             <div class="card-actions-group">
               ${renderEventOfficialLinkHtml(ev.url, "is-mini")}
               ${buildEventShareBtn(ev)}
@@ -2713,7 +2739,7 @@ window.HoloKoyomi = {
   getMemberAvatarUrl,
   formatDateString,
   formatDisplayDate,
-  weekdayNames,
+  get weekdayNames() { return getWeekdayNames(); },
   getTypeLabel,
   showToast,
   isPenlightActive

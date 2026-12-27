@@ -55,7 +55,7 @@
     <aside id="sidebar" class="sidebar">
       <div class="sidebar-header">
         <div class="brand-badge-wrap">
-          <span class="brand-badge">非公式</span>
+          <span class="brand-badge" data-i18n="badgeUnofficial">非公式</span>
         </div>
         <div class="brand-text">
           <h1 class="brand-title"><span class="_mint">ホロ</span><span class="_pink">こよみ</span></h1>
@@ -66,20 +66,26 @@
       <nav class="sidebar-nav">
         <button type="button" class="nav-item active" data-view="home">
           <span class="nav-icon"><i class="icon is-solo" data-lucide="house"></i></span>
-          <span class="nav-label">ホーム</span>
+          <span class="nav-label" data-i18n="navHome">ホーム</span>
         </button>
         <button type="button" class="nav-item" data-view="calendar">
           <span class="nav-icon"><i class="icon is-solo" data-lucide="calendar-days"></i></span>
-          <span class="nav-label">カレンダー</span>
+          <span class="nav-label" data-i18n="navCalendar">カレンダー</span>
         </button>
         <button type="button" class="nav-item" data-view="members">
           <span class="nav-icon"><i class="icon is-solo" data-lucide="users"></i></span>
-          <span class="nav-label">メンバー</span>
+          <span class="nav-label" data-i18n="navMembers">メンバー</span>
         </button>
       </nav>
 
       <div class="sidebar-member-status" id="sidebar-member-status">
         <!-- 顯示目前選擇的成員，若有選擇成員可一鍵清除 -->
+      </div>
+
+      <div class="sidebar-lang-switcher" role="group" data-i18n-aria="langLabel" aria-label="言語">
+        <button type="button" class="lang-btn active" data-lang-btn="ja" aria-pressed="true">日本語</button>
+        <button type="button" class="lang-btn" data-lang-btn="zh-TW" aria-pressed="false">繁中</button>
+        <button type="button" class="lang-btn" data-lang-btn="en" aria-pressed="false">EN</button>
       </div>
 
       <div class="sidebar-footer">
@@ -94,7 +100,7 @@
 
     <div class="main-wrapper">
       <!-- 選單按鈕 (Floating Menu Toggle) -->
-      <button type="button" id="menu-toggle" class="menu-toggle" aria-label="メニューを開く">
+      <button type="button" id="menu-toggle" class="menu-toggle" data-i18n-aria="menuOpen" aria-label="メニューを開く">
         <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
           stroke-linecap="round">
           <line x1="3" y1="6" x2="21" y2="6"></line>
@@ -111,8 +117,8 @@
           <div class="hero-banner">
             <div class="hero-content">
               <p class="hero-tag">TODAY'S HIGHLIGHT</p>
-              <h2 class="hero-title"><span class="_mint">きょうの</span><span class="_pink">ホロライブ</span></h2>
-              <p class="hero-desc">ホロメンの誕生日、デビュー日、ライブ情報をお届け！</p>
+              <h2 class="hero-title" data-i18n-html="heroTitleHtml"><span class="_mint">きょうの</span><span class="_pink">ホロライブ</span></h2>
+              <p class="hero-desc" data-i18n="heroDesc">ホロメンの誕生日、デビュー日、ライブ情報をお届け！</p>
             </div>
             <div class="hero-date-box" id="hero-date-box">
               <span class="hero-date-today">TODAY</span>
@@ -129,16 +135,16 @@
           <div class="section-block">
             <div class="section-header has-actions">
               <div class="section-header-main">
-                <h3 class="section-ttl"><span class="ttl-en">TODAY</span><span class="ttl-jp">きょうの予定</span></h3>
-                <span class="section-sub" id="today-summary-label">読み込み中…</span>
+                <h3 class="section-ttl"><span class="ttl-en">TODAY</span><span class="ttl-jp" data-i18n="todayTitle">きょうの予定</span></h3>
+                <span class="section-sub" id="today-summary-label" data-i18n="loading">読み込み中…</span>
               </div>
               <div class="section-header-actions">
-                <button type="button" id="home-penlight-btn" class="penlight-toggle-btn u-hidden" aria-pressed="false" title="ライブ演出（ダークモード）を切り替え">
+                <button type="button" id="home-penlight-btn" class="penlight-toggle-btn u-hidden" aria-pressed="false" data-i18n-title="penlightTitle" title="ライブ演出（ダークモード）を切り替え">
                   <i class="icon" data-lucide="wand-sparkles"></i>
-                  <span class="penlight-btn-label">ペンライト</span>
+                  <span class="penlight-btn-label" data-i18n="penlightBtn">ペンライト</span>
                 </button>
-                <button type="button" id="share-today-btn" class="btn-share-pill" title="きょうの予定カードをシェア">
-                  <i class="icon" data-lucide="share-2"></i>きょうをシェア
+                <button type="button" id="share-today-btn" class="btn-share-pill" data-i18n-title="shareTodayTitle" title="きょうの予定カードをシェア">
+                  <i class="icon" data-lucide="share-2"></i><span data-i18n="shareTodayBtn">きょうをシェア</span>
                 </button>
               </div>
             </div>
@@ -153,17 +159,17 @@
           <!-- 最近有什麼 (Upcoming Events with Countdown) -->
           <div class="section-block">
             <div class="section-header">
-              <h3 class="section-ttl"><span class="ttl-en">UPCOMING</span><span class="ttl-jp">これからの予定</span></h3>
-              <span class="section-sub">記念日・ライブのカウントダウン</span>
+              <h3 class="section-ttl"><span class="ttl-en">UPCOMING</span><span class="ttl-jp" data-i18n="upcomingTitle">これからの予定</span></h3>
+              <span class="section-sub" data-i18n="upcomingSub">記念日・ライブのカウントダウン</span>
             </div>
             <div class="upcoming-filter-bar">
-              <button type="button" class="filter-chip active" data-filter="all">すべて</button>
+              <button type="button" class="filter-chip active" data-filter="all" data-i18n="filterAll">すべて</button>
               <button type="button" class="filter-chip" data-filter="birthday"><i class="icon"
-                  data-lucide="cake"></i>誕生日</button>
+                  data-lucide="cake"></i><span data-i18n="filterBirthday">誕生日</span></button>
               <button type="button" class="filter-chip" data-filter="debut"><i class="icon"
-                  data-lucide="megaphone"></i>デビュー</button>
+                  data-lucide="megaphone"></i><span data-i18n="filterDebut">デビュー</span></button>
               <button type="button" class="filter-chip" data-filter="special"><i class="icon"
-                  data-lucide="sparkles"></i>スペシャル</button>
+                  data-lucide="sparkles"></i><span data-i18n="filterSpecial">スペシャル</span></button>
             </div>
             <div id="upcoming-events-container" class="upcoming-events-container"></div>
           </div>
@@ -174,52 +180,51 @@
              ============================================== -->
         <section id="view-calendar" class="page-view">
           <div class="section-header">
-            <h3 class="section-ttl"><span class="ttl-en">CALENDAR</span><span class="ttl-jp">カレンダー</span></h3>
-            <span class="section-sub">日付をクリックすると、その日の予定を表示します</span>
+            <h3 class="section-ttl"><span class="ttl-en">CALENDAR</span><span class="ttl-jp" data-i18n="calendarTitle">カレンダー</span></h3>
+            <span class="section-sub" data-i18n="calendarSub">日付をクリックすると、その日の予定を表示します</span>
           </div>
           <div class="calendar-top-bar">
             <div class="calendar-nav-controls">
-              <button id="prev-month" type="button" class="nav-arrow-btn" aria-label="前月">
+              <button id="prev-month" type="button" class="nav-arrow-btn" data-i18n-aria="prevMonth" aria-label="前月">
                 <svg width="20" height="20" fill="currentColor" viewBox="0 0 448 512">
                   <path
                     d="M9.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.2 288 416 288c17.7 0 32-14.3 32-32s-14.3-32-32-32l-306.7 0L214.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z" />
                 </svg>
               </button>
               <div id="month-label" class="calendar-month-label"></div>
-              <button id="next-month" type="button" class="nav-arrow-btn" aria-label="翌月">
+              <button id="next-month" type="button" class="nav-arrow-btn" data-i18n-aria="nextMonth" aria-label="翌月">
                 <svg width="20" height="20" fill="currentColor" viewBox="0 0 448 512">
                   <path
                     d="M438.6 278.6c12.5-12.5 12.5-32.8 0-45.3l-160-160c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3L338.8 224 32 224c-17.7 0-32 14.3-32 32s14.3 32 32 32l306.7 0L233.4 393.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0l160-160z" />
                 </svg>
               </button>
-              <button id="today-btn" type="button" class="btn-today"><i class="icon" data-lucide="calendar-check"></i>今月
-                / 今日</button>
+              <button id="today-btn" type="button" class="btn-today"><i class="icon" data-lucide="calendar-check"></i><span data-i18n="btnToday">今月 / 今日</span></button>
             </div>
 
             <div class="calendar-toolbar">
               <div id="filter" class="filter-pills">
                 <label class="filter-pill">
                   <input type="checkbox" class="filter-checkbox" value="birthday" checked>
-                  <span class="pill-label"><i class="icon" data-lucide="cake"></i>誕生日</span>
+                  <span class="pill-label"><i class="icon" data-lucide="cake"></i><span data-i18n="filterBirthday">誕生日</span></span>
                 </label>
                 <label class="filter-pill">
                   <input type="checkbox" class="filter-checkbox" value="debut" checked>
-                  <span class="pill-label"><i class="icon" data-lucide="megaphone"></i>デビュー</span>
+                  <span class="pill-label"><i class="icon" data-lucide="megaphone"></i><span data-i18n="filterDebut">デビュー</span></span>
                 </label>
                 <label class="filter-pill">
                   <input type="checkbox" class="filter-checkbox" value="special" checked>
-                  <span class="pill-label"><i class="icon" data-lucide="sparkles"></i>スペシャル</span>
+                  <span class="pill-label"><i class="icon" data-lucide="sparkles"></i><span data-i18n="filterSpecial">スペシャル</span></span>
                 </label>
               </div>
 
-              <select id="member-select" class="member-select" aria-label="メンバーで絞り込み">
+              <select id="member-select" class="member-select" data-i18n-aria="memberSelectAria" aria-label="メンバーで絞り込み">
                 <button type="button" class="member-select-button">
                   <selectedcontent></selectedcontent>
                 </button>
                 <option class="member-option" value="" selected>
                   <span class="option-avatar is-icon" aria-hidden="true"><i class="icon is-solo"
                       data-lucide="users"></i></span>
-                  <span class="option-name">全員</span>
+                  <span class="option-name" data-i18n="memberSelectAll">全員</span>
                 </option>
               </select>
             </div>
@@ -228,7 +233,7 @@
           <!-- 當前成員過濾提示 (若從成員頁過來) -->
           <div id="calendar-member-filter-banner" class="calendar-member-filter-banner u-hidden">
             <span class="filter-desc" id="calendar-member-filter-desc"></span>
-            <button type="button" id="calendar-clear-member-btn" class="btn-clear-filter">✕ 全員表示に戻す</button>
+            <button type="button" id="calendar-clear-member-btn" class="btn-clear-filter" data-i18n="clearMemberFilter">✕ 全員表示に戻す</button>
           </div>
 
           <!-- 雙欄手帳佈局 (Master-Detail) -->
@@ -250,7 +255,7 @@
             <aside class="calendar-detail-panel" id="calendar-day-panel">
               <div class="detail-panel-card">
                 <div class="detail-header">
-                  <span class="detail-badge">選択中の日付</span>
+                  <span class="detail-badge" data-i18n="detailBadge">選択中の日付</span>
                   <h3 id="panel-date-title" class="panel-date-title">2026年9月28日</h3>
                 </div>
                 <div id="panel-events-list" class="panel-events-list"></div>
@@ -261,10 +266,10 @@
             <dialog id="day-dialog" class="day-dialog calendar-detail-panel" aria-labelledby="dialog-date-title">
               <div class="detail-panel-card">
                 <div class="detail-header">
-                  <span class="detail-badge">選択中の日付</span>
+                  <span class="detail-badge" data-i18n="detailBadge">選択中の日付</span>
                   <h3 id="dialog-date-title" class="panel-date-title"></h3>
                 </div>
-                <button type="button" class="dialog-close-btn" aria-label="閉じる">✕</button>
+                <button type="button" class="dialog-close-btn" data-i18n-aria="dialogClose" aria-label="閉じる">✕</button>
                 <div id="dialog-events-list" class="panel-events-list"></div>
               </div>
             </dialog>
@@ -278,12 +283,12 @@
           <!-- 成員列表 -->
           <div id="members-list-subview">
             <div class="section-header">
-              <h3 class="section-ttl"><span class="ttl-en">MEMBERS</span><span class="ttl-jp">メンバー一覧</span></h3>
-              <span class="section-sub">メンバーを選択すると、そのメンバー専用画面に切り替わります</span>
+              <h3 class="section-ttl"><span class="ttl-en">MEMBERS</span><span class="ttl-jp" data-i18n="membersTitle">メンバー一覧</span></h3>
+              <span class="section-sub" data-i18n="membersSub">メンバーを選択すると、そのメンバー専用画面に切り替わります</span>
             </div>
             <div class="members-search-bar">
               <i class="icon search-bar-icon is-solo" data-lucide="search"></i>
-              <input type="search" id="members-search-input" placeholder="名前・推しマーク・IDで検索…" />
+              <input type="search" id="members-search-input" data-i18n-placeholder="membersSearchPlaceholder" placeholder="名前・推しマーク・IDで検索…" />
             </div>
             <div id="members-grid" class="members-grid">
               <!-- static-members:start -->
@@ -1524,15 +1529,15 @@
           <!-- 成員個人專屬畫面 (點選成員後此處全螢幕展示) -->
           <div id="member-profile-subview" class="member-profile-subview u-hidden">
             <div class="member-profile-top-nav">
-              <button type="button" id="member-back-btn" class="member-back-btn">
+              <button type="button" id="member-back-btn" class="member-back-btn" data-i18n="memberBackBtn">
                 ← メンバー一覧へもどる
               </button>
               <div class="member-profile-nav-actions">
                 <button type="button" id="member-share-btn" class="btn-share-pill is-oshi">
-                  <i class="icon" data-lucide="share-2"></i>推しカードをシェア
+                  <i class="icon" data-lucide="share-2"></i><span data-i18n="memberShareBtn">推しカードをシェア</span>
                 </button>
                 <button type="button" id="member-view-calendar-btn" class="member-view-calendar-btn">
-                  <i class="icon" data-lucide="calendar-days"></i>このメンバーのカレンダーを見る
+                  <i class="icon" data-lucide="calendar-days"></i><span data-i18n="memberViewCalendarBtn">このメンバーのカレンダーを見る</span>
                 </button>
               </div>
             </div>
@@ -1543,7 +1548,7 @@
             <!-- 該成員活動日程 -->
             <div id="member-timeline-block" class="member-timeline-block">
               <div class="timeline-header">
-                <h4 class="section-ttl"><span class="ttl-en">EVENTS</span><span class="ttl-jp" id="member-timeline-title">出演イベント・ライブ</span></h4>
+                <h4 class="section-ttl"><span class="ttl-en">EVENTS</span><span class="ttl-jp" id="member-timeline-title" data-i18n="memberTimelineTitle">出演イベント・ライブ</span></h4>
                 <span class="timeline-count" id="member-timeline-count"></span>
               </div>
               <div id="member-events-timeline" class="member-events-timeline"></div>
@@ -1555,13 +1560,14 @@
       <div class="stripe-divider" aria-hidden="true"></div>
       <footer id="footer" class="site-footer">
         <div class="footer-inner">
-          <div class="footer-brand">ホロこよみ · hololive calendar（非公式）</div>
+          <div class="footer-brand" data-i18n="footerBrand">ホロこよみ · hololive calendar（非公式）</div>
           <small>&copy; cjzopen</small>
         </div>
       </footer>
     </div>
   </div>
 
+  <script src="i18n.min.js" defer></script>
   <script src="app.min.js" defer></script>
   <script src="share-card.min.js" defer></script>
   <script src="icons.min.js" defer></script>
