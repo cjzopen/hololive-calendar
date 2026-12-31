@@ -24,6 +24,13 @@
   const TAG_LABELS = {
     "配信": { "zh-TW": "直播", en: "Stream" },
     "ファンアート": { "zh-TW": "二創圖", en: "Fan Art" },
+    "同時視聴": { "zh-TW": "同步觀影", en: "Watch Party" },
+    "MMD": { "zh-TW": "MMD", en: "MMD" },
+    "リクエスト": { "zh-TW": "點播・許願", en: "Requests" },
+    "ミステリー": { "zh-TW": "懸疑直播", en: "Mystery" },
+    "コスメ": { "zh-TW": "美妝", en: "Cosmetics" },
+    "好きの共有": { "zh-TW": "分享喜好", en: "Share Favorites" },
+    "グッズ・ボイス": { "zh-TW": "周邊・語音", en: "Goods & Voice" },
     "切り抜き": { "zh-TW": "精華剪輯", en: "Clips" },
     "ミーム": { "zh-TW": "迷因", en: "Memes" },
     "総合": { "zh-TW": "綜合", en: "General" },
